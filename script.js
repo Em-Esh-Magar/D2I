@@ -10,7 +10,7 @@ function setTheme(theme) {
   const isDark = theme === "dark";
   themeButton.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
   themeButton.setAttribute("title", `Switch to ${isDark ? "light" : "dark"} theme`);
-  themeMeta.setAttribute("content", isDark ? "#0c121a" : "#f7f8fa");
+  themeMeta.setAttribute("content", "#FA7315");
 }
 
 const savedTheme = localStorage.getItem("dti-theme");
@@ -31,8 +31,48 @@ menuButton.addEventListener("click", () => {
   primaryNav.classList.toggle("is-open", !isOpen);
 });
 
+/* ---------- Nav dropdowns (Resources / Industries) ---------- */
+const navDrops = [...document.querySelectorAll(".nav-drop")];
+function closeDrops(except) {
+  navDrops.forEach((drop) => {
+    if (drop === except) return;
+    drop.classList.remove("is-open");
+    drop.querySelector(".nav-drop-btn").setAttribute("aria-expanded", "false");
+  });
+}
+navDrops.forEach((drop) => {
+  const btn = drop.querySelector(".nav-drop-btn");
+  const hoverable = window.matchMedia("(hover: hover) and (min-width: 761px)");
+  btn.addEventListener("click", () => {
+    const open = !drop.classList.contains("is-open");
+    closeDrops(drop);
+    drop.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", String(open));
+  });
+  drop.addEventListener("mouseenter", () => { if (hoverable.matches) { closeDrops(drop); drop.classList.add("is-open"); btn.setAttribute("aria-expanded", "true"); } });
+  drop.addEventListener("mouseleave", () => { if (hoverable.matches) { drop.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); } });
+});
+document.addEventListener("click", (event) => { if (!event.target.closest(".nav-drop")) closeDrops(); });
+document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeDrops(); });
+
+/* ---------- Header: hide on scroll down, reveal on scroll up (like datatoinsights.ai) ---------- */
+(() => {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+  let lastY = window.scrollY;
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY;
+    const menuOpen = primaryNav.classList.contains("is-open") || header.querySelector(".nav-drop.is-open");
+    header.classList.toggle("is-scrolled", y > 8);
+    if (!menuOpen && y > lastY && y > 120) header.classList.add("is-hidden");
+    else if (y < lastY - 2 || y <= 120) header.classList.remove("is-hidden");
+    lastY = y;
+  }, { passive: true });
+})();
+
 primaryNav.addEventListener("click", (event) => {
   if (event.target.closest("a")) {
+    closeDrops();
     menuButton.setAttribute("aria-expanded", "false");
     menuButton.setAttribute("aria-label", "Open menu");
     primaryNav.classList.remove("is-open");
@@ -246,3 +286,67 @@ fitHero();
 window.addEventListener("resize", fitHero);
 window.addEventListener("load", fitHero);
 document.fonts?.ready.then(fitHero);
+
+// Integrations: logos travel around the ring and pass through the pill under the brand mark
+(() => {
+  const ring = document.querySelector(".int-ring");
+  if (!ring) return;
+  const line = ring.querySelector(".int-ring-line");
+  const logos = [...ring.querySelectorAll(".ring-logo")];
+  const count = logos.length;
+  if (!count) return;
+  const step = (Math.PI * 2) / count;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const mobile = window.matchMedia("(max-width: 760px)");
+  const HOLD = 1400, MOVE = 1000;
+  let geo = null, offset = 0, from = 0, to = 0, moveStart = 0, nextAt = 0, visible = true, raf = 0;
+
+  const measure = () => {
+    const box = ring.getBoundingClientRect();
+    const c = line.getBoundingClientRect();
+    geo = { cx: c.left - box.left + c.width / 2, cy: c.top - box.top + c.height / 2, r: c.width / 2 };
+  };
+  const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const place = () => {
+    if (!geo) measure();
+    logos.forEach((el, i) => {
+      let a = i * step + offset;
+      a = Math.atan2(Math.sin(a), Math.cos(a));
+      const d = Math.abs(a);
+      const x = geo.cx + geo.r * Math.sin(a);
+      const y = geo.cy + geo.r * Math.cos(a);
+      const s = 0.8 + 0.45 * Math.exp(-((d / 0.42) ** 2)) - 0.14 * (d / Math.PI) ** 2;
+      const o = d < 1.55 ? 1 : Math.max(0.1, 1 - (d - 1.55) / 1.25);
+      el.style.transform = `translate(${(x - 35).toFixed(1)}px, ${(y - 35).toFixed(1)}px) scale(${s.toFixed(3)})`;
+      el.style.opacity = o.toFixed(3);
+      el.classList.toggle("is-active", d < step * 0.3);
+      el.classList.toggle("is-near", d >= step * 0.3 && d < step * 1.3);
+      el.style.zIndex = String(100 - Math.round(d * 10));
+    });
+  };
+  const tick = (now) => {
+    raf = 0;
+    if (!visible || mobile.matches) return;
+    if (!moveStart && now >= nextAt) { moveStart = now; from = offset; to = offset + step; }
+    if (moveStart) {
+      const t = Math.min(1, (now - moveStart) / MOVE);
+      offset = from + (to - from) * ease(t);
+      if (t >= 1) { moveStart = 0; nextAt = now + HOLD; offset = to % (Math.PI * 2); }
+      place();
+    }
+    raf = requestAnimationFrame(tick);
+  };
+  const start = () => {
+    if (raf || reduce.matches || mobile.matches || !visible) return;
+    nextAt = performance.now() + HOLD;
+    raf = requestAnimationFrame(tick);
+  };
+  const refresh = () => {
+    if (mobile.matches) { logos.forEach((el) => { el.style.transform = ""; el.style.opacity = ""; }); return; }
+    measure(); place(); start();
+  };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }, { rootMargin: "100px" }).observe(ring);
+  window.addEventListener("resize", refresh);
+  mobile.addEventListener?.("change", refresh);
+  refresh();
+})();
