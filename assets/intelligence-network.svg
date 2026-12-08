@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <radialGradient id="backdrop" cx="0" cy="0" r="1" gradientTransform="matrix(0 1000 -1600 0 800 0)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#211309"/>
+      <stop offset=".52" stop-color="#100d0b"/>
+      <stop offset="1" stop-color="#08090b"/>
+    </radialGradient>
+    <radialGradient id="core" cx="0" cy="0" r="1" gradientTransform="matrix(0 350 -490 0 800 563)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f47721" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#f47721" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wire" x1="301" x2="1295" y1="341" y2="731" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f47721" stop-opacity=".03"/>
+      <stop offset=".48" stop-color="#ff9a59" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#f47721" stop-opacity=".03"/>
+    </linearGradient>
+    <linearGradient id="cube" x1="728" x2="879" y1="432" y2="667" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffb16d" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#f47721" stop-opacity=".08"/>
+    </linearGradient>
+    <filter id="glow" x="0" y="0" width="1600" height="1000" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#fff" fill-opacity=".09"/>
+    </pattern>
+  </defs>
+  <path fill="url(#backdrop)" d="M0 0h1600v1000H0z"/>
+  <path fill="url(#dots)" opacity=".42" d="M0 0h1600v1000H0z"/>
+  <path fill="url(#core)" d="M0 0h1600v1000H0z"/>
+  <g transform="translate(200 320) scale(.75)">
+  <ellipse cx="800" cy="594" fill="#f47721" fill-opacity=".35" filter="url(#glow)" rx="216" ry="76"/>
+  <g stroke="url(#wire)" stroke-width="1.5">
+    <ellipse cx="800" cy="580" rx="523" ry="196"/>
+    <ellipse cx="800" cy="580" rx="420" ry="155" transform="rotate(-12 800 580)"/>
+    <path d="M276 581c147-157 315-236 524-236s377 79 524 236"/>
+    <path d="M276 581c147 156 315 235 524 235s377-79 524-235"/>
+    <path d="M433 373 620 502M1166 375 976 502M375 710l259-118m588 113L973 591"/>
+    <path d="m521 372 122 95m436-95L957 467M501 760l135-107m465 107L964 653"/>
+  </g>
+  <g fill="#ff8c43">
+    <circle cx="276" cy="581" r="6"/><circle cx="1324" cy="581" r="6"/>
+    <circle cx="433" cy="373" r="5"/><circle cx="1166" cy="375" r="5"/>
+    <circle cx="375" cy="710" r="5"/><circle cx="1222" cy="705" r="5"/>
+    <circle cx="521" cy="372" r="3.5"/><circle cx="1079" cy="372" r="3.5"/>
+    <circle cx="501" cy="760" r="3.5"/><circle cx="1101" cy="760" r="3.5"/>
+    <circle cx="800" cy="384" r="4"/><circle cx="800" cy="777" r="4"/>
+  </g>
+  <g stroke="#ffb16d" stroke-opacity=".62" stroke-width="1.5">
+    <path d="m800 427 83 48v96l-83 48-83-48v-96l83-48Z" fill="url(#cube)"/>
+    <path d="m717 475 83 48 83-48M800 523v96"/>
+    <path d="m754 452 83 48v96m-120-72 83 48 83-48" stroke-opacity=".3"/>
+  </g>
+  <circle cx="800" cy="553" r="21" fill="#ff8c43" fill-opacity=".18"/>
+  <circle cx="800" cy="553" r="8" fill="#ffad66"/>
+  <g fill="#13171d" stroke="#f47721" stroke-opacity=".45">
+    <rect x="196" y="476" width="96" height="53" rx="12"/><rect x="1308" y="476" width="96" height="53" rx="12"/>
+    <rect x="390" y="275" width="96" height="53" rx="12"/><rect x="1114" y="275" width="96" height="53" rx="12"/>
+    <rect x="390" y="796" width="96" height="53" rx="12"/><rect x="1114" y="796" width="96" height="53" rx="12"/>
+  </g>
+  <g fill="#e2e4e6" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2">
+    <text x="220" y="508">WAREHOUSE</text><text x="1342" y="508">BUSINESS</text>
+    <text x="425" y="307">CRM</text><text x="1141" y="307">ERP</text>
+    <text x="426" y="828">SQL</text><text x="1140" y="828">AI / BI</text>
+  </g>
+  <g fill="#ffb16d">
+    <circle cx="800" cy="345" r="3"/><circle cx="800" cy="816" r="3"/>
+    <circle cx="635" cy="399" r="2"/><circle cx="965" cy="399" r="2"/>
+    <circle cx="632" cy="754" r="2"/><circle cx="968" cy="754" r="2"/>
+  </g>
+  </g>
+</svg>
