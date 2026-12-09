@@ -10,7 +10,7 @@ function setTheme(theme) {
   const isDark = theme === "dark";
   themeButton.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
   themeButton.setAttribute("title", `Switch to ${isDark ? "light" : "dark"} theme`);
-  themeMeta.setAttribute("content", "#FA7315");
+  themeMeta.setAttribute("content", isDark ? "#0a0a0a" : "#ffffff");
 }
 
 const savedTheme = localStorage.getItem("dti-theme");
@@ -349,4 +349,68 @@ document.fonts?.ready.then(fitHero);
   window.addEventListener("resize", refresh);
   mobile.addEventListener?.("change", refresh);
   refresh();
+})();
+
+/* ---------- Hero: "Ask DataToInsights" demo loop ---------- */
+(() => {
+  const demo = document.querySelector(".dti-demo");
+  if (!demo) return;
+  const typed = demo.querySelector(".demo-typed");
+  const steps = [...demo.querySelectorAll(".demo-step")];
+  const counts = [...demo.querySelectorAll(".demo-count")];
+  const question = "Why did revenue dip in March?";
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timers = [], visible = true, running = false;
+
+  const fmt = (el, v) => {
+    const dec = +el.dataset.dec || 0;
+    const sign = v < 0 ? "−" : (el.dataset.prefix || "");
+    el.textContent = `${sign}${Math.abs(v).toFixed(dec)}${el.dataset.suffix || ""}`;
+  };
+  const countUp = (els, ms = 900) => {
+    const t0 = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - t0) / ms);
+      const e = 1 - Math.pow(1 - t, 3);
+      els.forEach((el) => fmt(el, parseFloat(el.dataset.to) * e));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const setStep = (n) => { demo.dataset.step = String(n); };
+  const finalState = () => {
+    typed.textContent = question;
+    steps.forEach((s) => s.classList.add("is-on", "is-done"));
+    counts.forEach((el) => fmt(el, parseFloat(el.dataset.to)));
+    setStep(5);
+  };
+  const reset = () => {
+    timers.forEach(clearTimeout); timers = [];
+    typed.textContent = "";
+    steps.forEach((s) => s.classList.remove("is-on", "is-done"));
+    counts.forEach((el) => fmt(el, 0));
+    setStep(0);
+  };
+  const run = () => {
+    if (!visible) { running = false; return; }
+    running = true;
+    reset();
+    [...question].forEach((ch, i) => at(300 + i * 38, () => { typed.textContent += ch; }));
+    const qEnd = 300 + question.length * 38 + 250;
+    const quality = demo.querySelector(".demo-quality .demo-count");
+    at(qEnd, () => { setStep(1); steps[0].classList.add("is-on"); });
+    at(qEnd + 900, () => { steps[0].classList.add("is-done"); setStep(2); steps[1].classList.add("is-on"); countUp([quality]); });
+    at(qEnd + 1800, () => { steps[1].classList.add("is-done"); setStep(3); steps[2].classList.add("is-on"); });
+    at(qEnd + 2700, () => { steps[2].classList.add("is-done"); setStep(4); countUp(counts.filter((c) => c !== quality)); });
+    at(qEnd + 3700, () => setStep(5));
+    at(qEnd + 7600, () => demo.classList.add("is-resetting"));
+    at(qEnd + 8000, () => { demo.classList.remove("is-resetting"); run(); });
+  };
+
+  if (reduce) { finalState(); return; }
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible && !running) run();
+  }, { threshold: 0.15 }).observe(demo);
 })();

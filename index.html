@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#FA7315">
+    <meta name="theme-color" content="#ffffff">
     <meta name="description" content="Connect your data. Understand your business. Get answers you can trust. DataToInsights powers reliable AI-driven analytics and automation.">
     <title>DataToInsights — Turn business data into intelligent decisions</title>
     <link rel="icon" href="assets/logo-dark.svg" type="image/svg+xml">
@@ -15,7 +15,8 @@
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="#top" aria-label="DataToInsights home">
-          <img class="brand-logo brand-logo--mono" src="assets/logo-mono-white.svg" alt="DataToInsights">
+          <img class="brand-logo brand-logo--light" src="assets/logo-original.svg" alt="DataToInsights">
+          <img class="brand-logo brand-logo--dark" src="assets/logo-white.svg" alt="DataToInsights">
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
           <span></span><span></span>
@@ -67,80 +68,48 @@
           </div>
           <div class="landing-card">
             <p class="landing-card-title">Data to Insight / Always On</p>
-            <div class="pipeline">
-              <div class="pipeline-chrome">
-                <span class="pipeline-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <img class="pipeline-logo pipeline-logo--dark" src="assets/logo-white.svg" alt="">
-                <img class="pipeline-logo pipeline-logo--light" src="assets/logo-mono-white.svg" alt="">
-                <span class="pipeline-status" aria-hidden="true">
-                  <span class="pl-lbl pl-lbl--1">Connecting sources…</span>
-                  <span class="pl-lbl pl-lbl--2">Checking quality…</span>
-                  <span class="pl-lbl pl-lbl--3">Mapping meaning…</span>
-                  <span class="pl-lbl pl-lbl--4">Insight ready</span>
+            <div class="dti-demo" data-step="0" aria-hidden="true">
+              <div class="demo-top">
+                <span class="demo-dots"><i></i><i></i><i></i></span>
+                <img class="demo-logo demo-logo--light" src="assets/logo-original.svg" alt="">
+                <img class="demo-logo demo-logo--dark" src="assets/logo-white.svg" alt="">
+                <span class="demo-status">
+                  <span data-s="0">Ready</span><span data-s="1">Connecting sources…</span><span data-s="2">Checking quality…</span><span data-s="3">Tracing root cause…</span><span data-s="4">Building answer…</span><span data-s="5">Insight ready</span>
                 </span>
-                <span class="pipeline-live">How it works · live</span>
+                <span class="demo-live">Live</span>
               </div>
-              <div class="pipeline-stages" role="img" aria-label="Animated walkthrough: data sources connect, quality checks clean the data, a semantic model maps your metrics, and a plain-English question returns a chart and an answer. Loops every 6 seconds.">
-                <div class="pl-progress" aria-hidden="true"><span></span></div>
-
-                <article class="pl-stage pl-stage--1">
-                  <header><span class="pl-num">01</span><b>Connect</b><i class="pl-done pl-done--1">✓</i></header>
-                  <div class="pl-body pl-connect">
-                    <span class="pl-chip pl-chip--1"><img src="assets/integrations/mysql.png" alt="">MySQL</span>
-                    <span class="pl-chip pl-chip--2"><img src="assets/integrations/excel.png" alt="">Excel</span>
-                    <span class="pl-chip pl-chip--3"><img src="assets/integrations/snowflake.png" alt="">Snowflake</span>
-                    <span class="pl-chip pl-chip--4"><img src="assets/integrations/salesforce.png" alt="">Salesforce</span>
-                  </div>
-                  <footer class="pl-foot pl-in-14">4 sources synced</footer>
-                </article>
-
-                <article class="pl-stage pl-stage--2">
-                  <header><span class="pl-num">02</span><b>Clean</b><i class="pl-done pl-done--2">✓</i></header>
-                  <div class="pl-body pl-clean">
-                    <div class="pl-rows pl-in-19">
-                      <span class="pl-row"><i></i><i></i><i></i></span>
-                      <span class="pl-row"><i></i><i></i><i></i></span>
-                      <span class="pl-row pl-row--fix"><i></i><i></i><i></i></span>
-                      <span class="pl-row"><i></i><i></i><i></i></span>
-                      <span class="pl-scan"></span>
+              <div class="demo-body">
+                <aside class="demo-side">
+                  <span class="demo-side-title">Sources</span>
+                  <ul>
+                    <li class="demo-src demo-src--1"><img src="assets/integrations/snowflake.png" alt=""><span>Snowflake</span><i></i></li>
+                    <li class="demo-src demo-src--2"><img src="assets/integrations/salesforce.png" alt=""><span>Salesforce</span><i></i></li>
+                    <li class="demo-src demo-src--3"><img src="assets/integrations/postgresql.png" alt=""><span>PostgreSQL</span><i></i></li>
+                    <li class="demo-src demo-src--4"><img src="assets/integrations/excel.png" alt=""><span>Excel</span><i></i></li>
+                  </ul>
+                  <span class="demo-side-title">Guardrails</span>
+                  <div class="demo-guard demo-guard--1"><b>✓</b> PII masked</div>
+                  <div class="demo-guard demo-guard--2"><b>✓</b> Lineage tracked</div>
+                  <div class="demo-quality"><span>Data quality</span><strong class="demo-count" data-to="98.4" data-dec="1" data-suffix="%">0%</strong><i><b></b></i></div>
+                </aside>
+                <div class="demo-chat">
+                  <div class="demo-msg demo-msg--user"><span class="demo-typed"></span><i class="demo-caret"></i></div>
+                  <ol class="demo-steps">
+                    <li class="demo-step demo-step--1"><i></i>Querying Snowflake + Salesforce</li>
+                    <li class="demo-step demo-step--2"><i></i>Running quality &amp; governance checks</li>
+                    <li class="demo-step demo-step--3"><i></i>Tracing root cause across 12 metrics</li>
+                  </ol>
+                  <div class="demo-answer">
+                    <div class="demo-kpis">
+                      <div><span>Revenue</span><strong class="demo-count demo-neg" data-to="-8.2" data-dec="1" data-suffix="%">0%</strong></div>
+                      <div><span>Orders</span><strong class="demo-count" data-to="-1.4" data-dec="1" data-suffix="%">0%</strong></div>
+                      <div><span>Avg. discount</span><strong class="demo-count demo-neg" data-to="4.6" data-dec="1" data-prefix="+" data-suffix=" pts">0</strong></div>
                     </div>
-                    <span class="pl-meter"><span></span></span>
+                    <div class="demo-chart"><span class="demo-bar" style="--h:0.62"><i></i><em>Oct</em></span><span class="demo-bar" style="--h:0.7"><i></i><em>Nov</em></span><span class="demo-bar" style="--h:0.84"><i></i><em>Dec</em></span><span class="demo-bar" style="--h:0.76"><i></i><em>Jan</em></span><span class="demo-bar" style="--h:0.8"><i></i><em>Feb</em></span><span class="demo-bar demo-bar--hot" style="--h:0.52"><i></i><em>Mar</em></span></div>
+                    <p class="demo-insight"><b>✦</b> Deeper discounts in the West region drove <strong>71%</strong> of the March dip. <cite>Sources: salesforce.opportunities, snowflake.orders</cite></p>
                   </div>
-                  <footer class="pl-foot pl-in-34">98.4% quality score</footer>
-                </article>
-
-                <article class="pl-stage pl-stage--3">
-                  <header><span class="pl-num">03</span><b>Understand</b><i class="pl-done pl-done--3">✓</i></header>
-                  <div class="pl-body pl-graph">
-                    <svg viewBox="0 0 180 112" aria-hidden="true">
-                      <g class="pl-edges" fill="none" stroke="#f47721" stroke-width="1.5">
-                        <path pathLength="1" d="M90 56 L30 20"/>
-                        <path pathLength="1" d="M90 56 L150 20"/>
-                        <path pathLength="1" d="M90 56 L30 92"/>
-                        <path pathLength="1" d="M90 56 L150 92"/>
-                      </g>
-                      <g class="pl-nodes pl-in-37">
-                        <circle cx="30" cy="20" r="4.5"/><circle cx="150" cy="20" r="4.5"/>
-                        <circle cx="30" cy="92" r="4.5"/><circle cx="150" cy="92" r="4.5"/>
-                        <circle class="pl-node-core" cx="90" cy="56" r="8"/>
-                        <text x="30" y="9">Orders</text><text x="150" y="9">Region</text>
-                        <text x="30" y="108">Inventory</text><text x="150" y="108">Revenue</text>
-                        <text class="pl-node-label" x="90" y="78">Fill rate</text>
-                      </g>
-                    </svg>
-                  </div>
-                  <footer class="pl-foot pl-in-52">12 metrics mapped</footer>
-                </article>
-
-                <article class="pl-stage pl-stage--4">
-                  <header><span class="pl-num">04</span><b>Answer</b><i class="pl-done pl-done--4">✓</i></header>
-                  <div class="pl-body pl-answer">
-                    <span class="pl-query pl-in-56"><span class="pl-query-icon"></span><span class="pl-type">Why did fill rate drop?</span></span>
-                    <span class="pl-bars"><i style="--h:.62"></i><i style="--h:.78"></i><i style="--h:.7"></i><i style="--h:.86"></i><i class="pl-bar-drop" style="--h:.38"></i><i style="--h:.74"></i></span>
-                    <span class="pl-insight pl-in-78"><b>✦</b> 2 distributors missed replenishment windows.</span>
-                  </div>
-                  <footer class="pl-foot pl-in-78">Traced to source rows</footer>
-                </article>
+                  <div class="demo-input"><span>Ask anything about your data…</span><i>↑</i></div>
+                </div>
               </div>
             </div>
             <a class="landing-watch" href="#watch">Watch it work <span aria-hidden="true">▶</span></a>
@@ -255,8 +224,8 @@
         <div class="wrap int-stage">
           <div class="int-copy">
             <div class="int-eyebrow"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5h7"/><path d="M10 10l4.5 4.5"/><path d="M5 11v7"/><circle cx="6.44" cy="6.44" r="4.44"/><circle cx="5" cy="20" r="2"/><circle cx="16" cy="16" r="2"/><circle cx="20" cy="5" r="2"/></svg><span>Integrations</span></div>
-            <h2>Integrates with your entire data stack</h2>
-            <p>DataToInsights connects directly to the tools you already use, such as PostgreSQL, MySQL, Snowflake, Databricks, Salesforce, Excel, SharePoint and Notion, across 100+ data sources, warehouses and BI tools. Your data stays connected, governed and ready to answer your next question.</p>
+            <h2>Integrates with your<br>entire data stack</h2>
+            <p>Connect to 100+ data sources, warehouses, and BI tools.</p>
             <p class="sr-only">Integrations shown: PostgreSQL, Snowflake, Salesforce, Databricks, MySQL, MS SQL Server, Excel, Notion, SharePoint, CSV.</p>
             <a class="int-cta" href="https://app.datatoinsights.ai/login/">Connect your data</a>
           </div>
@@ -453,7 +422,7 @@
 
     <footer class="site-footer">
       <div class="wrap footer-main">
-        <div class="footer-brand"><a class="brand" href="#top" aria-label="DataToInsights home"><img class="brand-logo brand-logo--mono" src="assets/logo-mono-white.svg" alt="DataToInsights"></a><p>Turn your data into trusted<br>business intelligence.</p></div>
+        <div class="footer-brand"><a class="brand" href="#top" aria-label="DataToInsights home"><img class="brand-logo brand-logo--mono footer-logo-light" src="assets/logo-mono-white.svg" alt="DataToInsights"><img class="brand-logo footer-logo-dark" src="assets/logo-white.svg" alt=""></a><p>Turn your data into trusted<br>business intelligence.</p></div>
         <div class="footer-col"><strong>Platform</strong><a href="#platform">Overview</a><a href="#integrations">Integrations</a><a href="https://www.datatoinsights.ai/security">Security</a><a href="https://www.datatoinsights.ai/docs">Documentation</a></div>
         <div class="footer-col"><strong>Explore</strong><a href="#industries">Industries</a><a href="#resources">Resources</a><a href="https://www.datatoinsights.ai/blog">Blog</a><a href="https://www.datatoinsights.ai/start-free-trial">Contact</a></div>
         <div class="footer-col footer-signup"><strong>Make insight your advantage.</strong><p>Get started with DataToInsights.</p><a class="nav-cta footer-cta" href="https://www.datatoinsights.ai/start-free-trial"><span>Get started</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
