@@ -295,7 +295,9 @@ document.fonts?.ready.then(fitHero);
   const logos = [...ring.querySelectorAll(".ring-logo")];
   const count = logos.length;
   if (!count) return;
-  const step = (Math.PI * 2) / count;
+  // the logos run along the visible arc only and wrap round, so all of them are always on screen
+  const ARC = 3.84;
+  const step = ARC / count;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mobile = window.matchMedia("(max-width: 760px)");
   const HOLD = 1400, MOVE = 1000;
@@ -311,12 +313,12 @@ document.fonts?.ready.then(fitHero);
     if (!geo) measure();
     logos.forEach((el, i) => {
       let a = i * step + offset;
-      a = Math.atan2(Math.sin(a), Math.cos(a));
+      a = ((((a + ARC / 2) % ARC) + ARC) % ARC) - ARC / 2;
       const d = Math.abs(a);
       const x = geo.cx + geo.r * Math.sin(a);
       const y = geo.cy + geo.r * Math.cos(a);
-      const s = 0.8 + 0.45 * Math.exp(-((d / 0.42) ** 2)) - 0.14 * (d / Math.PI) ** 2;
-      const o = d < 1.55 ? 1 : Math.max(0.1, 1 - (d - 1.55) / 1.25);
+      const s = 0.8 + 0.45 * Math.exp(-((d / 0.42) ** 2)) - 0.1 * (d / (ARC / 2)) ** 2;
+      const o = Math.min(1, Math.max(0, (ARC / 2 - d) / 0.42));
       el.style.transform = `translate(${(x - 35).toFixed(1)}px, ${(y - 35).toFixed(1)}px) scale(${s.toFixed(3)})`;
       el.style.opacity = o.toFixed(3);
       el.classList.toggle("is-active", d < step * 0.3);
@@ -331,7 +333,7 @@ document.fonts?.ready.then(fitHero);
     if (moveStart) {
       const t = Math.min(1, (now - moveStart) / MOVE);
       offset = from + (to - from) * ease(t);
-      if (t >= 1) { moveStart = 0; nextAt = now + HOLD; offset = to % (Math.PI * 2); }
+      if (t >= 1) { moveStart = 0; nextAt = now + HOLD; offset = to % ARC; }
       place();
     }
     raf = requestAnimationFrame(tick);
@@ -541,7 +543,7 @@ document.fonts?.ready.then(fitHero);
     let cur = -1, raf = 0;
 
     // wrap each product window so it can be scaled up to fill its card
-    const fits = [...story.querySelectorAll(".fx-vis")].map((vis) => {
+    const fits = [...story.querySelectorAll(".fx-vis")].filter((vis) => vis.querySelector(".fx-win")).map((vis) => {
       const win = vis.querySelector(".fx-win");
       const fit = document.createElement("div");
       fit.className = "fo-fit";
@@ -695,4 +697,99 @@ document.fonts?.ready.then(fitHero);
     return () => { sec.classList.remove("is-pin"); };
   });
   window.addEventListener("load", () => ST.refresh());
+})();
+
+
+/* ---------- Screenshots: feature cards cycle every 3 s; Connect zooms from picture 1 into picture 2; hero reel ---------- */
+(() => {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // feature cards
+  const figs = [...document.querySelectorAll(".fo-shot")];
+  figs.forEach((fig) => {
+    const imgs = [...fig.querySelectorAll(".shot-img")];
+    const dots = [...fig.querySelectorAll(".shot-dots i")];
+    const zoom = fig.classList.contains("fo-shot--zoom");
+    const n = zoom ? 2 : imgs.length;
+    let k = 0, timer = 0;
+    const show = (i) => {
+      k = i;
+      if (zoom) fig.classList.toggle("is-zoomed", i === 1);
+      else imgs.forEach((im, j) => im.classList.toggle("is-cur", j === i));
+      dots.forEach((d, j) => d.classList.toggle("is-on", j === i));
+    };
+    const start = () => {
+      if (timer || reduce.matches) return;
+      if (n > 1) timer = setInterval(() => show((k + 1) % n), 3000);
+      else show(0);
+    };
+    const stop = () => {
+      clearInterval(timer); timer = 0;
+      if (!zoom && n > 1) show(0);
+      else if (zoom) show(0);
+      else imgs[0]?.classList.remove("is-cur");
+    };
+    new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { threshold: 0.4 }).observe(fig);
+  });
+
+  // hero reel
+  const reel = document.querySelector(".reel");
+  if (reel) {
+    const imgs = [...reel.querySelectorAll(".reel-img")];
+    const segs = [...reel.querySelectorAll(".reel-seg i")];
+    const label = reel.querySelector(".reel-label");
+    const count = reel.querySelector(".reel-count");
+    const n = imgs.length, STEP = 2600;
+    let k = 0, timer = 0, visible = true;
+    const pad = (v) => String(v).padStart(2, "0");
+    const show = (i) => {
+      const prev = k;
+      k = i;
+      imgs.forEach((im, j) => {
+        im.classList.toggle("is-cur", j === i);
+        im.classList.toggle("is-prev", j === prev && j !== i);
+      });
+      segs.forEach((s, j) => { s.classList.toggle("is-done", j < i); s.classList.toggle("is-now", false); });
+      // restart the fill of the current segment
+      void segs[i].offsetWidth;
+      segs[i].classList.add("is-now");
+      label.textContent = imgs[i].dataset.label;
+      count.textContent = `${pad(i + 1)} / ${pad(n)}`;
+    };
+    const run = () => {
+      if (timer || reduce.matches) return;
+      show(k);
+      timer = setInterval(() => show((k + 1) % n), STEP);
+    };
+    const halt = () => { clearInterval(timer); timer = 0; };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) run(); else halt(); }, { threshold: 0.2 }).observe(reel);
+    if (reduce.matches) { segs.forEach((s) => s.classList.add("is-done")); }
+  }
+})();
+
+
+/* ---------- Logo strip: always enough copies to fill the screen, so it never runs empty at the right ---------- */
+(() => {
+  const mq = document.querySelector(".logo-marquee");
+  const track = mq?.querySelector(".logo-marquee-track");
+  const groups = track ? [...track.querySelectorAll(".logo-marquee-group:not([data-clone])")] : [];
+  if (!groups.length) return;
+  const build = () => {
+    track.querySelectorAll("[data-clone]").forEach((n) => n.remove());
+    const g = groups[0].getBoundingClientRect().width;
+    if (!g) return;
+    const total = Math.ceil(mq.clientWidth / g) + 1;
+    for (let i = groups.length; i < total + 1; i++) {
+      const c = groups[groups.length - 1].cloneNode(true);
+      c.setAttribute("data-clone", "");
+      c.setAttribute("aria-hidden", "true");
+      track.appendChild(c);
+    }
+    track.style.setProperty("--g", `${g}px`);
+    track.style.setProperty("--dur", `${(g / 48).toFixed(2)}s`);
+  };
+  build();
+  window.addEventListener("resize", build);
+  window.addEventListener("load", build);
+  if ("ResizeObserver" in window) new ResizeObserver(build).observe(groups[0]);
 })();
