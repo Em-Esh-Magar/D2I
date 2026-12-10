@@ -295,7 +295,9 @@ document.fonts?.ready.then(fitHero);
   const logos = [...ring.querySelectorAll(".ring-logo")];
   const count = logos.length;
   if (!count) return;
-  const step = (Math.PI * 2) / count;
+  // the logos run along the visible arc only and wrap round, so all of them are always on screen
+  const ARC = 3.84;
+  const step = ARC / count;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mobile = window.matchMedia("(max-width: 760px)");
   const HOLD = 1400, MOVE = 1000;
@@ -311,12 +313,12 @@ document.fonts?.ready.then(fitHero);
     if (!geo) measure();
     logos.forEach((el, i) => {
       let a = i * step + offset;
-      a = Math.atan2(Math.sin(a), Math.cos(a));
+      a = ((((a + ARC / 2) % ARC) + ARC) % ARC) - ARC / 2;
       const d = Math.abs(a);
       const x = geo.cx + geo.r * Math.sin(a);
       const y = geo.cy + geo.r * Math.cos(a);
-      const s = 0.8 + 0.45 * Math.exp(-((d / 0.42) ** 2)) - 0.14 * (d / Math.PI) ** 2;
-      const o = d < 1.55 ? 1 : Math.max(0.1, 1 - (d - 1.55) / 1.25);
+      const s = 0.8 + 0.45 * Math.exp(-((d / 0.42) ** 2)) - 0.1 * (d / (ARC / 2)) ** 2;
+      const o = Math.min(1, Math.max(0, (ARC / 2 - d) / 0.42));
       el.style.transform = `translate(${(x - 35).toFixed(1)}px, ${(y - 35).toFixed(1)}px) scale(${s.toFixed(3)})`;
       el.style.opacity = o.toFixed(3);
       el.classList.toggle("is-active", d < step * 0.3);
@@ -331,7 +333,7 @@ document.fonts?.ready.then(fitHero);
     if (moveStart) {
       const t = Math.min(1, (now - moveStart) / MOVE);
       offset = from + (to - from) * ease(t);
-      if (t >= 1) { moveStart = 0; nextAt = now + HOLD; offset = to % (Math.PI * 2); }
+      if (t >= 1) { moveStart = 0; nextAt = now + HOLD; offset = to % ARC; }
       place();
     }
     raf = requestAnimationFrame(tick);
@@ -413,4 +415,381 @@ document.fonts?.ready.then(fitHero);
     visible = e.isIntersecting;
     if (visible && !running) run();
   }, { threshold: 0.15 }).observe(demo);
+})();
+
+/* ---------- Features: start each section's animation while it is on screen ---------- */
+(() => {
+  const sections = [...document.querySelectorAll(".fx[data-fx]")];
+  if (!sections.length) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const CYCLE = 10000;
+  const fmt = (el, v) => {
+    const dec = +el.dataset.dec || 0;
+    const num = Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    el.textContent = `${el.dataset.prefix || ""}${num}${el.dataset.suffix || ""}`;
+  };
+  const final = (sec) => sec.querySelectorAll("[data-count]").forEach((el) => fmt(el, parseFloat(el.dataset.to)));
+  const countUp = (el) => {
+    const to = parseFloat(el.dataset.to), t0 = performance.now(), ms = 1100;
+    const tick = (now) => {
+      const t = Math.min(1, (now - t0) / ms);
+      fmt(el, to * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const state = new Map();
+  const cycle = (sec) => {
+    const timers = [];
+    sec.querySelectorAll("[data-count]").forEach((el) => {
+      fmt(el, 0);
+      timers.push(setTimeout(() => countUp(el), +el.dataset.delay || 0));
+    });
+    state.get(sec).timers = timers;
+  };
+  const start = (sec) => {
+    if (state.has(sec)) return;
+    sec.classList.add("is-live");
+    state.set(sec, { timers: [] });
+    cycle(sec);
+    state.get(sec).iv = setInterval(() => cycle(sec), CYCLE);
+  };
+  const stop = (sec) => {
+    const s = state.get(sec);
+    if (!s) return;
+    clearInterval(s.iv);
+    s.timers.forEach(clearTimeout);
+    state.delete(sec);
+    sec.classList.remove("is-live");
+    final(sec);
+  };
+  if (reduce) { sections.forEach(final); return; }
+  sections.forEach((s) => {
+    s.addEventListener("fx:on", () => start(s));
+    s.addEventListener("fx:off", () => stop(s));
+  });
+  const io = new IntersectionObserver((entries) => {
+    if (document.documentElement.classList.contains("fx-pin-on")) return;
+    entries.forEach((e) => (e.isIntersecting ? start(e.target) : stop(e.target)));
+  }, { threshold: 0.3 });
+  sections.forEach((s) => io.observe(s));
+})();
+
+/* =========================================================================
+   Motion: Lenis smooth scroll, scrubbed statement, and the o11.ai-style
+   features section (sticky list on the left, scenes scrolling on the right)
+   ========================================================================= */
+(() => {
+  const g = window.gsap, ST = window.ScrollTrigger;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const pad = (v) => String(v).padStart(2, "0");
+  if (g && ST) g.registerPlugin(ST);
+
+  /* ---- smooth scroll ---- */
+  let lenis = null;
+  if (!reduce.matches && window.Lenis) {
+    lenis = new window.Lenis({ lerp: 0.085, anchors: { offset: -72 } });
+    window.__lenis = lenis;
+    if (g && ST) {
+      lenis.on("scroll", ST.update);
+      g.ticker.add((t) => lenis.raf(t * 1000));
+      g.ticker.lagSmoothing(0);
+    } else {
+      const loop = (t) => { lenis.raf(t); requestAnimationFrame(loop); };
+      requestAnimationFrame(loop);
+    }
+  }
+  const scrollToY = (y) => (lenis ? lenis.scrollTo(y, { duration: 1.2 }) : window.scrollTo({ top: y, behavior: "smooth" }));
+
+  /* ---- scrubbed statement: words fill in as you scroll ---- */
+  const statement = document.querySelector(".fx-statement-text");
+  if (statement && g && ST && !reduce.matches) {
+    const frag = document.createDocumentFragment();
+    const walk = (node, cls) => {
+      node.childNodes.forEach((c) => {
+        if (c.nodeType === 3) {
+          c.textContent.split(/(\s+)/).forEach((tok) => {
+            if (!tok) return;
+            if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(" ")); return; }
+            const s = document.createElement("span");
+            s.className = "sw" + (cls ? " " + cls : "");
+            s.textContent = tok;
+            frag.appendChild(s);
+          });
+        } else if (c.nodeType === 1) walk(c, c.className);
+      });
+    };
+    statement.setAttribute("aria-label", statement.textContent.trim());
+    walk(statement, "");
+    statement.textContent = "";
+    statement.appendChild(frag);
+    const words = statement.querySelectorAll(".sw");
+    words.forEach((w) => w.setAttribute("aria-hidden", "true"));
+    g.fromTo(words, { opacity: 0.13 }, { opacity: 1, ease: "none", stagger: 0.12, scrollTrigger: { trigger: statement, start: "top 82%", end: "bottom 48%", scrub: 0.4 } });
+  }
+
+  /* ---- features: the scene closest to the middle of the screen is the active one ---- */
+  const story = document.getElementById("fx-story");
+  if (story) {
+    const items = [...story.querySelectorAll(".fo-item")];
+    const lis = [...story.querySelectorAll(".fo-li")];
+    const texts = [...story.querySelectorAll(".fo-text")];
+    const n = items.length;
+    const cn = story.querySelector(".fo-cn");
+    const bar = story.querySelector(".fo-bar");
+    const list = story.querySelector(".fo-list");
+    const wide = () => window.matchMedia("(min-width: 1024px)").matches;
+    let cur = -1, raf = 0;
+
+    // wrap each product window so it can be scaled up to fill its card
+    const fits = [...story.querySelectorAll(".fx-vis")].filter((vis) => vis.querySelector(".fx-win")).map((vis) => {
+      const win = vis.querySelector(".fx-win");
+      const fit = document.createElement("div");
+      fit.className = "fo-fit";
+      win.parentNode.insertBefore(fit, win);
+      fit.appendChild(win);
+      return { vis, fit };
+    });
+    const layoutFit = () => {
+      fits.forEach(({ vis, fit }) => {
+        if (!wide()) { fit.style.removeProperty("--s"); return; }
+        const natW = 780, natH = fit.offsetHeight || 480;
+        const availW = vis.clientWidth - 60, availH = vis.clientHeight - 86;
+        fit.style.setProperty("--s", clamp(Math.min(availW / natW, availH / natH), 0.7, 1.5).toFixed(3));
+      });
+    };
+    window.addEventListener("resize", layoutFit);
+    window.addEventListener("load", layoutFit);
+    document.fonts?.ready.then(layoutFit);
+    layoutFit();
+
+    const setActive = (i) => {
+      if (i === cur) return;
+      cur = i;
+      lis.forEach((li, k) => {
+        const on = k === i;
+        li.classList.toggle("is-on", on);
+        li.querySelector(".fo-btn")?.setAttribute("aria-expanded", String(on));
+      });
+      items.forEach((it, k) => it.classList.toggle("is-active", k === i));
+      texts.forEach((t, k) => { t.classList.toggle("is-on", k === i); t.setAttribute("aria-hidden", String(k !== i)); });
+      if (list && lis[i] && list.scrollHeight > list.clientHeight + 2) list.scrollTo({ top: Math.max(0, lis[i].offsetTop - 6), behavior: "smooth" });
+      if (cn) cn.textContent = pad(i + 1);
+      bar?.style.setProperty("--p", ((i + 1) / n).toFixed(3));
+    };
+    const update = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      let best = 0, bd = Infinity;
+      items.forEach((it, k) => {
+        const r = it.getBoundingClientRect();
+        const d = Math.abs((r.top + r.bottom) / 2 - vh * 0.5);
+        if (d < bd) { bd = d; best = k; }
+      });
+      setActive(best);
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
+
+    // when scrolling settles, glide the nearest scene to the middle of the screen (fills the view)
+    let snapT = 0, snapping = false;
+    const snap = () => {
+      if (reduce.matches || !wide() || snapping) return;
+      const vh = window.innerHeight, sr = story.getBoundingClientRect();
+      if (sr.top > vh * 0.3 || sr.bottom < vh * 0.8) return;
+      let best = null, bd = Infinity;
+      items.forEach((it) => {
+        const r = it.getBoundingClientRect();
+        const d = (r.top + r.bottom) / 2 - vh * 0.5;
+        if (Math.abs(d) < Math.abs(bd)) { bd = d; best = it; }
+      });
+      if (!best || Math.abs(bd) < 6) return;
+      snapping = true;
+      scrollToY(window.scrollY + bd);
+      setTimeout(() => { snapping = false; }, 1300);
+    };
+    const onScrollSnap = () => { clearTimeout(snapT); snapT = setTimeout(snap, 150); };
+    window.addEventListener("scroll", onScrollSnap, { passive: true });
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    window.addEventListener("load", queue);
+    update();
+
+    // clicking a name (or a chip above) scrolls that scene to the middle of the screen
+    const jump = (i) => {
+      const r = items[i].getBoundingClientRect();
+      const y = window.scrollY + (wide() ? (r.top + r.bottom) / 2 - window.innerHeight * 0.5 : r.top - 90);
+      scrollToY(Math.max(0, y));
+    };
+    story.addEventListener("click", (e) => {
+      const b = e.target.closest(".fo-btn");
+      if (b) jump(+b.dataset.i);
+    });
+    document.querySelector(".fx-chips")?.addEventListener("click", (e) => {
+      const a = e.target.closest("a[href^='#fx-']");
+      if (!a) return;
+      const i = items.findIndex((s) => "#" + s.id === a.getAttribute("href"));
+      if (i < 0) return;
+      e.preventDefault(); e.stopPropagation();
+      jump(i);
+    }, true);
+
+    // pointer tilt + glare on the product windows (mouse only)
+    story.querySelectorAll(".fx-vis").forEach((vis) => {
+      const win = vis.querySelector(".fx-win");
+      if (!win) return;
+      vis.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse" || reduce.matches) return;
+        const r = win.getBoundingClientRect();
+        const x = clamp((e.clientX - r.left) / r.width, 0, 1);
+        const y = clamp((e.clientY - r.top) / r.height, 0, 1);
+        win.style.setProperty("--ry", `${((x - 0.5) * 8).toFixed(2)}deg`);
+        win.style.setProperty("--rx", `${((0.5 - y) * 6).toFixed(2)}deg`);
+        win.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+        win.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+        win.style.setProperty("--gl", "1");
+      });
+      vis.addEventListener("pointerleave", () => ["--rx", "--ry", "--gl"].forEach((p) => win.style.removeProperty(p)));
+    });
+  }
+
+  if (g && ST) {
+    window.addEventListener("load", () => ST.refresh());
+    document.fonts?.ready.then(() => ST.refresh());
+  }
+})();
+
+
+/* ---------- Demo diagram: animate only while it is on screen ---------- */
+(() => {
+  const sec = document.querySelector(".fl-section");
+  if (!sec) return;
+  const io = new IntersectionObserver(([e]) => sec.classList.toggle("is-live", e.isIntersecting), { threshold: 0.15 });
+  io.observe(sec);
+})();
+
+
+/* ---------- Demo section: one screen. The big heading shrinks to the top while the diagram and cards rise in ---------- */
+(() => {
+  const g = window.gsap, ST = window.ScrollTrigger;
+  const sec = document.querySelector(".fl-section");
+  if (!g || !ST || !sec) return;
+  g.registerPlugin(ST);
+  const mm = g.matchMedia();
+  mm.add("(min-width: 961px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)", () => {
+    sec.classList.add("is-pin");
+    const head = sec.querySelector(".fl-head"), inner = sec.querySelector(".fl-head-in");
+    const h2 = sec.querySelector(".fl-head h2"), eb = sec.querySelector(".fl-eyebrow");
+    const stage = sec.querySelector(".fl-stage"), cards = sec.querySelectorAll(".fl-card");
+    const compact = () => Math.min(44, Math.max(30, window.innerWidth * 0.031));
+    g.set([stage, cards], { autoAlpha: 0 });
+    const tl = g.timeline({
+      defaults: { ease: "power2.inOut" },
+      scrollTrigger: { trigger: sec, start: "top top", end: () => `+=${Math.round(window.innerHeight * 1.0)}`, pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true, snap: { snapTo: [0, 1], duration: { min: 0.25, max: 0.6 }, delay: 0.06 } },
+    });
+    // start: the big heading sits in the middle of the screen
+    tl.fromTo(inner, { y: () => Math.max(0, window.innerHeight * 0.5 - 110 - (head.offsetTop || 72)) }, { y: 0, duration: 0.55 }, 0);
+    tl.to(h2, { fontSize: compact, duration: 0.55 }, 0);
+    tl.to(eb, { fontSize: 12, marginBottom: 8, duration: 0.55 }, 0);
+    tl.fromTo(stage, { autoAlpha: 0, y: 100, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 0.3);
+    tl.fromTo(cards, { autoAlpha: 0, y: 80 }, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.08, ease: "power3.out" }, 0.5);
+    tl.to({}, { duration: 0.25 }, 1.0);
+    return () => { sec.classList.remove("is-pin"); };
+  });
+  window.addEventListener("load", () => ST.refresh());
+})();
+
+
+/* ---------- Screenshots: feature cards cycle every 3 s; Connect zooms from picture 1 into picture 2; hero reel ---------- */
+(() => {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // feature cards
+  const figs = [...document.querySelectorAll(".fo-shot")];
+  figs.forEach((fig) => {
+    const imgs = [...fig.querySelectorAll(".shot-img")];
+    const dots = [...fig.querySelectorAll(".shot-dots i")];
+    const zoom = fig.classList.contains("fo-shot--zoom");
+    const n = zoom ? 2 : imgs.length;
+    let k = 0, timer = 0;
+    const show = (i) => {
+      k = i;
+      if (zoom) fig.classList.toggle("is-zoomed", i === 1);
+      else imgs.forEach((im, j) => im.classList.toggle("is-cur", j === i));
+      dots.forEach((d, j) => d.classList.toggle("is-on", j === i));
+    };
+    const start = () => {
+      if (timer || reduce.matches) return;
+      if (n > 1) timer = setInterval(() => show((k + 1) % n), 3000);
+      else show(0);
+    };
+    const stop = () => {
+      clearInterval(timer); timer = 0;
+      if (!zoom && n > 1) show(0);
+      else if (zoom) show(0);
+      else imgs[0]?.classList.remove("is-cur");
+    };
+    new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { threshold: 0.4 }).observe(fig);
+  });
+
+  // hero reel
+  const reel = document.querySelector(".reel");
+  if (reel) {
+    const imgs = [...reel.querySelectorAll(".reel-img")];
+    const segs = [...reel.querySelectorAll(".reel-seg i")];
+    const label = reel.querySelector(".reel-label");
+    const count = reel.querySelector(".reel-count");
+    const n = imgs.length, STEP = 2600;
+    let k = 0, timer = 0, visible = true;
+    const pad = (v) => String(v).padStart(2, "0");
+    const show = (i) => {
+      const prev = k;
+      k = i;
+      imgs.forEach((im, j) => {
+        im.classList.toggle("is-cur", j === i);
+        im.classList.toggle("is-prev", j === prev && j !== i);
+      });
+      segs.forEach((s, j) => { s.classList.toggle("is-done", j < i); s.classList.toggle("is-now", false); });
+      // restart the fill of the current segment
+      void segs[i].offsetWidth;
+      segs[i].classList.add("is-now");
+      label.textContent = imgs[i].dataset.label;
+      count.textContent = `${pad(i + 1)} / ${pad(n)}`;
+    };
+    const run = () => {
+      if (timer || reduce.matches) return;
+      show(k);
+      timer = setInterval(() => show((k + 1) % n), STEP);
+    };
+    const halt = () => { clearInterval(timer); timer = 0; };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) run(); else halt(); }, { threshold: 0.2 }).observe(reel);
+    if (reduce.matches) { segs.forEach((s) => s.classList.add("is-done")); }
+  }
+})();
+
+
+/* ---------- Logo strip: always enough copies to fill the screen, so it never runs empty at the right ---------- */
+(() => {
+  const mq = document.querySelector(".logo-marquee");
+  const track = mq?.querySelector(".logo-marquee-track");
+  const groups = track ? [...track.querySelectorAll(".logo-marquee-group:not([data-clone])")] : [];
+  if (!groups.length) return;
+  const build = () => {
+    track.querySelectorAll("[data-clone]").forEach((n) => n.remove());
+    const g = groups[0].getBoundingClientRect().width;
+    if (!g) return;
+    const total = Math.ceil(mq.clientWidth / g) + 1;
+    for (let i = groups.length; i < total + 1; i++) {
+      const c = groups[groups.length - 1].cloneNode(true);
+      c.setAttribute("data-clone", "");
+      c.setAttribute("aria-hidden", "true");
+      track.appendChild(c);
+    }
+    track.style.setProperty("--g", `${g}px`);
+    track.style.setProperty("--dur", `${(g / 48).toFixed(2)}s`);
+  };
+  build();
+  window.addEventListener("resize", build);
+  window.addEventListener("load", build);
+  if ("ResizeObserver" in window) new ResizeObserver(build).observe(groups[0]);
 })();
