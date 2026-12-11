@@ -8,6 +8,9 @@
     <title>DataToInsights — Turn business data into intelligent decisions</title>
     <link rel="icon" href="assets/logo-dark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
+    <script src="assets/vendor/gsap.min.js" defer></script>
+    <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="assets/vendor/lenis.min.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -59,121 +62,150 @@
 
     <main id="main">
       <section class="landing-hero" id="top" aria-labelledby="landing-title">
+        <div class="hero-glow" aria-hidden="true"></div>
         <div class="landing-grid">
           <div class="landing-copy">
-            <h1 id="landing-title">Data in.<br><span>Decisions out.</span></h1>
-            <p class="landing-sub">Your AI brain for every business question</p>
-            <p class="landing-body">Connect every source, check every number, and get answers you can trust, in Simple Language.</p>
-            <a class="landing-cta" href="https://app.datatoinsights.ai/login">See it on your data <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="landing-card">
-            <p class="landing-card-title">Data to Insight / Always On</p>
-            <div class="dti-demo" data-step="0" aria-hidden="true">
-              <div class="demo-top">
-                <span class="demo-dots"><i></i><i></i><i></i></span>
-                <img class="demo-logo demo-logo--light" src="assets/logo-original.svg" alt="">
-                <img class="demo-logo demo-logo--dark" src="assets/logo-white.svg" alt="">
-                <span class="demo-status">
-                  <span data-s="0">Ready</span><span data-s="1">Connecting sources…</span><span data-s="2">Checking quality…</span><span data-s="3">Tracing root cause…</span><span data-s="4">Building answer…</span><span data-s="5">Insight ready</span>
-                </span>
-                <span class="demo-live">Live</span>
-              </div>
-              <div class="demo-body">
-                <aside class="demo-side">
-                  <span class="demo-side-title">Sources</span>
-                  <ul>
-                    <li class="demo-src demo-src--1"><img src="assets/integrations/snowflake.png" alt=""><span>Snowflake</span><i></i></li>
-                    <li class="demo-src demo-src--2"><img src="assets/integrations/salesforce.png" alt=""><span>Salesforce</span><i></i></li>
-                    <li class="demo-src demo-src--3"><img src="assets/integrations/postgresql.png" alt=""><span>PostgreSQL</span><i></i></li>
-                    <li class="demo-src demo-src--4"><img src="assets/integrations/excel.png" alt=""><span>Excel</span><i></i></li>
-                  </ul>
-                  <span class="demo-side-title">Guardrails</span>
-                  <div class="demo-guard demo-guard--1"><b>✓</b> PII masked</div>
-                  <div class="demo-guard demo-guard--2"><b>✓</b> Lineage tracked</div>
-                  <div class="demo-quality"><span>Data quality</span><strong class="demo-count" data-to="98.4" data-dec="1" data-suffix="%">0%</strong><i><b></b></i></div>
-                </aside>
-                <div class="demo-chat">
-                  <div class="demo-msg demo-msg--user"><span class="demo-typed"></span><i class="demo-caret"></i></div>
-                  <ol class="demo-steps">
-                    <li class="demo-step demo-step--1"><i></i>Querying Snowflake + Salesforce</li>
-                    <li class="demo-step demo-step--2"><i></i>Running quality &amp; governance checks</li>
-                    <li class="demo-step demo-step--3"><i></i>Tracing root cause across 12 metrics</li>
-                  </ol>
-                  <div class="demo-answer">
-                    <div class="demo-kpis">
-                      <div><span>Revenue</span><strong class="demo-count demo-neg" data-to="-8.2" data-dec="1" data-suffix="%">0%</strong></div>
-                      <div><span>Orders</span><strong class="demo-count" data-to="-1.4" data-dec="1" data-suffix="%">0%</strong></div>
-                      <div><span>Avg. discount</span><strong class="demo-count demo-neg" data-to="4.6" data-dec="1" data-prefix="+" data-suffix=" pts">0</strong></div>
-                    </div>
-                    <div class="demo-chart"><span class="demo-bar" style="--h:0.62"><i></i><em>Oct</em></span><span class="demo-bar" style="--h:0.7"><i></i><em>Nov</em></span><span class="demo-bar" style="--h:0.84"><i></i><em>Dec</em></span><span class="demo-bar" style="--h:0.76"><i></i><em>Jan</em></span><span class="demo-bar" style="--h:0.8"><i></i><em>Feb</em></span><span class="demo-bar demo-bar--hot" style="--h:0.52"><i></i><em>Mar</em></span></div>
-                    <p class="demo-insight"><b>✦</b> Deeper discounts in the West region drove <strong>71%</strong> of the March dip. <cite>Sources: salesforce.opportunities, snowflake.orders</cite></p>
-                  </div>
-                  <div class="demo-input"><span>Ask anything about your data…</span><i>↑</i></div>
-                </div>
-              </div>
+            <h1 id="landing-title">AI brain<br><span>for your business</span></h1>
+            <p class="landing-sub">Meet Ava, your AI analyst.</p>
+            <p class="landing-body">Every source connected. Every number checked. Every answer in simple English.</p>
+            <div class="landing-actions">
+              <a class="landing-cta" href="https://app.datatoinsights.ai/login">See it on your data <span aria-hidden="true">→</span></a>
+              <a class="landing-cta landing-cta--ghost" href="#watch">See how it works <span aria-hidden="true">↓</span></a>
             </div>
-            <a class="landing-watch" href="#watch">Watch it work <span aria-hidden="true">▶</span></a>
+          </div>
+          <div class="hero-shot">
+            <img src="assets/screens/hero-full.webp" alt="Charts and Insights screen of the DataToInsights workspace with sidebar" width="1916" height="901" loading="eager" decoding="async">
           </div>
         </div>
       </section>
 
-      <section class="promo-section" id="watch" aria-label="DataToInsights product video">
-        <div class="promo-frame">
-          <video class="promo-player" src="assets/datatoinsights-promo-demo.mp4" autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload nofullscreen noplaybackrate noremoteplayback" aria-label="DataToInsights product walkthrough video"></video>
-          <button class="promo-sound" type="button" aria-pressed="false" aria-label="Unmute video">
-            <svg class="promo-icon promo-icon--muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9 5 6m0-6-5 6"/></svg>
-            <svg class="promo-icon promo-icon--sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></svg>
-            <span class="promo-sound-label">Sound off</span>
-          </button>
+      <section class="logo-strip" aria-label="Plays nice with your whole stack">
+        <p class="logo-strip-label reveal">Integrates with your entire data stack.</p>
+        <div class="logo-marquee logo-marquee--ltr">
+          <div class="logo-marquee-track">
+            <div class="logo-marquee-group"><span class="logo-pill"><img src="assets/integrations/snowflake.png" alt="Snowflake" loading="lazy" width="28" height="28"><b>Snowflake</b></span><span class="logo-pill"><img src="assets/integrations/postgresql.png" alt="PostgreSQL" loading="lazy" width="28" height="28"><b>PostgreSQL</b></span><span class="logo-pill"><img src="assets/integrations/mysql.png" alt="MySQL" loading="lazy" width="28" height="28"><b>MySQL</b></span><span class="logo-pill"><img src="assets/integrations/databricks.png" alt="Databricks" loading="lazy" width="28" height="28"><b>Databricks</b></span><span class="logo-pill"><img src="assets/integrations/salesforce.png" alt="Salesforce" loading="lazy" width="28" height="28"><b>Salesforce</b></span></div>
+            <div class="logo-marquee-group" aria-hidden="true"><span class="logo-pill"><img src="assets/integrations/snowflake.png" alt="" loading="lazy" width="28" height="28"><b>Snowflake</b></span><span class="logo-pill"><img src="assets/integrations/postgresql.png" alt="" loading="lazy" width="28" height="28"><b>PostgreSQL</b></span><span class="logo-pill"><img src="assets/integrations/mysql.png" alt="" loading="lazy" width="28" height="28"><b>MySQL</b></span><span class="logo-pill"><img src="assets/integrations/databricks.png" alt="" loading="lazy" width="28" height="28"><b>Databricks</b></span><span class="logo-pill"><img src="assets/integrations/salesforce.png" alt="" loading="lazy" width="28" height="28"><b>Salesforce</b></span></div>
+          </div>
+        </div>
+        <div class="logo-marquee logo-marquee--rtl">
+          <div class="logo-marquee-track">
+            <div class="logo-marquee-group"><span class="logo-pill"><img src="assets/integrations/ms-sql-server.png" alt="MS SQL Server" loading="lazy" width="28" height="28"><b>MS SQL Server</b></span><span class="logo-pill"><img src="assets/integrations/csv.png" alt="CSV" loading="lazy" width="28" height="28"><b>CSV</b></span><span class="logo-pill"><img src="assets/integrations/excel.png" alt="Excel" loading="lazy" width="28" height="28"><b>Excel</b></span><span class="logo-pill"><img src="assets/integrations/notion.png" alt="Notion" loading="lazy" width="28" height="28"><b>Notion</b></span><span class="logo-pill"><img src="assets/integrations/sharepoint.png" alt="SharePoint" loading="lazy" width="28" height="28"><b>SharePoint</b></span></div>
+            <div class="logo-marquee-group" aria-hidden="true"><span class="logo-pill"><img src="assets/integrations/ms-sql-server.png" alt="" loading="lazy" width="28" height="28"><b>MS SQL Server</b></span><span class="logo-pill"><img src="assets/integrations/csv.png" alt="" loading="lazy" width="28" height="28"><b>CSV</b></span><span class="logo-pill"><img src="assets/integrations/excel.png" alt="" loading="lazy" width="28" height="28"><b>Excel</b></span><span class="logo-pill"><img src="assets/integrations/notion.png" alt="" loading="lazy" width="28" height="28"><b>Notion</b></span><span class="logo-pill"><img src="assets/integrations/sharepoint.png" alt="" loading="lazy" width="28" height="28"><b>SharePoint</b></span></div>
+          </div>
         </div>
       </section>
+
+      <section class="fd-section" id="watch" aria-labelledby="fl-title">
+        <div class="wrap fd-wrap">
+          <div class="fd-head reveal">
+            <h2 id="fl-title">Scattered sources.<br><span>One trusted answer.</span></h2>
+            <p>Your data lives in ten places. DataToInsights pulls it together, checks it, and lets anyone ask it anything.</p>
+          </div>
+          <div class="fd-diagram reveal" role="img" aria-label="Six data sources flow into the DataToInsights brain (Understanding, Semantic, Integration, Agentic), which produces checked SQL, a clear chart and the next step.">
+            <svg class="fd-lines" aria-hidden="true"></svg>
+            <div class="fd-col fd-src"><p class="fd-lbl">Your sources</p><div class="fd-list"><div class="fd-pill"><img src="assets/integrations/postgresql.png" alt="" width="24" height="24"><span>PostgreSQL</span><i aria-hidden="true"></i></div><div class="fd-pill"><img src="assets/integrations/snowflake.png" alt="" width="24" height="24"><span>Snowflake</span><i aria-hidden="true"></i></div><div class="fd-pill"><img src="assets/integrations/salesforce.png" alt="" width="24" height="24"><span>Salesforce</span><i aria-hidden="true"></i></div><div class="fd-pill"><img src="assets/integrations/databricks.png" alt="" width="24" height="24"><span>Databricks</span><i aria-hidden="true"></i></div><div class="fd-pill"><img src="assets/integrations/excel.png" alt="" width="24" height="24"><span>Excel</span><i aria-hidden="true"></i></div><div class="fd-pill"><img src="assets/integrations/notion.png" alt="" width="24" height="24"><span>Notion</span><i aria-hidden="true"></i></div></div></div>
+            <div class="fd-col fd-mid"><p class="fd-lbl">The AI brain</p><div class="fd-brain"><div class="fd-brain-h"><img src="assets/logo-mark.svg" alt="" width="26" height="20"><span>DataToInsights</span></div><div class="fd-row"><div><b>Understanding</b><span>Reads intent, entities and time frame</span></div><em>01</em></div><div class="fd-row"><div><b>Semantic</b><span>Maps your words to certified business terms</span></div><em>02</em></div><div class="fd-row"><div><b>Integration</b><span>Queries 100+ sources where they live</span></div><em>03</em></div><div class="fd-row"><div><b>Agentic</b><span>Checks the result, writes the summary, acts</span></div><em>04</em></div></div></div>
+            <div class="fd-col fd-ans"><p class="fd-lbl">Answers</p><div class="fd-list">
+              <div class="fd-card"><b>Checked SQL</b><code>SELECT region, SUM(revenue)<br>FROM gold.orders GROUP BY 1</code></div>
+              <div class="fd-card"><b>A clear chart</b><div class="fd-bars" aria-hidden="true"><i></i><i></i><i></i><i class="m"></i><i class="m"></i><i class="hot"></i></div></div>
+              <div class="fd-card"><b>The next step</b><div class="fd-next"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><p>Notify the West region owner</p></div></div>
+            </div></div>
+          </div>
+          <div class="fd-points reveal">
+            <div><b>Anyone can ask.</b><p>No SQL. No ticket queue.</p></div>
+            <div><b>Every answer, traced.</b><p>Back to the table it came from.</p></div>
+            <div><b>Always fresh.</b><p>Live sync, not last month's export.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="fx-statement" id="features" aria-label="What the platform does">
+        <div class="fx-statement-bg" aria-hidden="true"></div>
+        <div class="wrap">
+          <p class="fx-statement-text">Connect your data <span class="hl">once</span>. See every number, ask in simple English, share what you find, then let it <span class="hl">run itself</span>.</p>
+        </div>
+      </section>
+
+      <div class="fx-story fo" id="fx-story">
+        <div class="fo-grid">
+          <aside class="fo-side" aria-label="Feature details">
+            <div class="fo-sticky"><div class="fo-texts">
+            <div class="fo-text is-on" data-i="0" aria-hidden="false"><div class="fx-meta"><span class="fx-num">01</span><span class="fx-tag">Connect</span></div><h3>Connect once and stay in sync.</h3><p>Link a database, then let scheduled syncs keep it fresh.</p><ul><li>Guided wizard with a one-click connection test</li><li>Credentials encrypted, access read-only</li><li>Daily or monthly, full or incremental refresh</li></ul><a class="fx-link" href="#integrations">See supported sources <span aria-hidden="true">→</span></a></div>
+            <div class="fo-text" data-i="1" aria-hidden="true"><div class="fx-meta"><span class="fx-num">02</span><span class="fx-tag">Chat</span></div><h3>Ask in your simple language and see the SQL.</h3><p>Type a question and get an answer, a chart and the exact query behind it.</p><ul><li>Understands your tables, glossary and saved questions</li><li>Read-only, validated SQL you can check</li><li>Thumbs up or down feed the review queue</li></ul><a class="fx-link" href="https://app.datatoinsights.ai/login/" target="_blank" rel="noopener">Ask your first question <span aria-hidden="true">→</span></a></div>
+            <div class="fo-text" data-i="2" aria-hidden="true"><div class="fx-meta"><span class="fx-num">03</span><span class="fx-tag">Dashboard</span></div><h3>Your key numbers, the moment you log in.</h3><p>KPI tiles and charts refresh from live queries, each with a one-line summary.</p><ul><li>Bar, line, histogram, donut, KPI and table widgets</li><li>Cached results with a refreshed-at time</li><li>Total, peak and median under every chart</li></ul><a class="fx-link" href="#watch">Watch it work <span aria-hidden="true">→</span></a></div>
+            <div class="fo-text" data-i="3" aria-hidden="true"><div class="fx-meta"><span class="fx-num">04</span><span class="fx-tag">Reports</span></div><h3>Share results managers can trust.</h3><p>Build reports from widgets, filter them once and export.</p><ul><li>Global filters re-run every widget</li><li>Export to PDF or image, copy or print</li><li>Private, shared or public link, always labelled</li></ul><a class="fx-link" href="#watch">Browse reports <span aria-hidden="true">→</span></a></div>
+            <div class="fo-text" data-i="4" aria-hidden="true"><div class="fx-meta"><span class="fx-num">05</span><span class="fx-tag">Data Explorer</span></div><h3>See and trust your raw data.</h3><p>Browse every table and run read-only SQL without leaving the page.</p><ul><li>Searchable tables with a Raw and Clean toggle</li><li>SQL editor with format, clear and run</li><li>Server-side paging keeps big tables fast</li></ul><a class="fx-link" href="#watch">Try a sample query <span aria-hidden="true">→</span></a></div>
+            <div class="fo-text" data-i="5" aria-hidden="true"><div class="fx-meta"><span class="fx-num">06</span><span class="fx-tag">Stats & Lineage</span></div><h3>See where every number comes from.</h3><p>Trace any figure back through the Source, Bronze, Silver and Gold layers.</p><ul><li>Tables, jobs and metrics drawn as one graph</li><li>Direction and depth controls, zoom and minimap</li><li>Large schemas are grouped, so thousands of nodes do not appear at once</li></ul><a class="fx-link" href="#watch">Follow a number <span aria-hidden="true">→</span></a></div>
+            <div class="fo-text" data-i="6" aria-hidden="true"><div class="fx-meta"><span class="fx-num">07</span><span class="fx-tag">Charts & Insights</span></div><h3>Value on day one, no setup.</h3><p>Metrics and findings appear after the first sync, ranked by impact.</p><ul><li>Row counts, null rates and top values per table</li><li>Findings ranked by priority and impact</li><li>Plain-language wording, each recommendation shown once</li></ul><a class="fx-link" href="#watch">See an insight <span aria-hidden="true">→</span></a></div>
+            <div class="fo-text" data-i="7" aria-hidden="true"><div class="fx-meta"><span class="fx-num">08</span><span class="fx-tag">Data Quality</span></div><h3>Catch bad data before it spreads.</h3><p>Rules scan every table and give each one a clear score.</p><ul><li>Nulls, duplicates, placeholders, invalid dates and key clashes</li><li>PII hits flagged as high severity</li><li>Scores come from a sample, and say so</li></ul><a class="fx-link" href="#platform">See the guardrails <span aria-hidden="true">→</span></a></div>
+            <div class="fo-text" data-i="8" aria-hidden="true"><div class="fx-meta"><span class="fx-num">09</span><span class="fx-tag">Metadata</span></div><h3>Teach the platform your language.</h3><p>A glossary and catalog make search and AI answers accurate.</p><ul><li>Terms, definitions and synonyms</li><li>A library of validated question-and-SQL pairs</li><li>Catalog search across tables and columns</li></ul><a class="fx-link" href="#watch">See how it helps Chat <span aria-hidden="true">→</span></a></div>
+            <div class="fo-text" data-i="9" aria-hidden="true"><div class="fx-meta"><span class="fx-num">10</span><span class="fx-tag">Actions</span></div><h3>Let analyses run themselves.</h3><p>Turn a saved analysis into a schedule and get told when it is ready.</p><ul><li>Pre-built templates with confidence scores</li><li>Frequency, hour and minute, with a cron preview</li><li>Every run recorded in a log</li></ul><a class="fx-link" href="https://www.datatoinsights.ai/start-free-trial" target="_blank" rel="noopener">Plan an automation <span aria-hidden="true">→</span></a></div>
+            <div class="fo-text" data-i="10" aria-hidden="true"><div class="fx-meta"><span class="fx-num">11</span><span class="fx-tag">Feedback Review</span></div><h3>Every correction makes answers better.</h3><p>Flag a wrong answer and review a drafted fix before it goes live.</p><ul><li>The model drafts and scores the corrected SQL</li><li>Only very high-confidence fixes auto-approve</li><li>Approved fixes join the library Chat learns from</li></ul><a class="fx-link" href="https://www.datatoinsights.ai/start-free-trial" target="_blank" rel="noopener">See the review flow <span aria-hidden="true">→</span></a></div>
+            </div></div>
+          </aside>
+          <div class="fo-stack">
+        <article class="fx fo-item is-active" id="fx-connect" data-fx data-i="0" aria-label="Connect">
+          <div class="fo-mcopy"><div class="fx-meta"><span class="fx-num">01</span><span class="fx-tag">Connect</span></div><h3>Connect once and stay in sync.</h3><p>Link a database, then let scheduled syncs keep it fresh.</p><ul><li>Guided wizard with a one-click connection test</li><li>Credentials encrypted, access read-only</li><li>Daily or monthly, full or incremental refresh</li></ul><a class="fx-link" href="#integrations">See supported sources <span aria-hidden="true">→</span></a></div>
+          <figure class="fx-vis fo-card fo-shot fo-shot--zoom" data-n="2" style="--ar:1877/805"><div class="shot-frame"><div class="shot-zoom"><img class="shot-img is-base" src="assets/screens/s01.webp" alt="Workspace home with the data list in the left sidebar" width="3754" height="1610" decoding="async"><img class="shot-part" src="assets/screens/s19.webp" alt="Data list: Bevlytics, Test CSV, Construction and more" width="1064" height="1308" decoding="async"></div><span class="shot-dots" aria-hidden="true"><i class="is-on"></i><i></i></span></div><figcaption>Data list in the workspace sidebar</figcaption></figure>
+        </article>
+        <article class="fx fo-item" id="fx-chat" data-fx data-i="1" aria-label="Chat">
+          <div class="fo-mcopy"><div class="fx-meta"><span class="fx-num">02</span><span class="fx-tag">Chat</span></div><h3>Ask in plain language and see the SQL.</h3><p>Type a question and get an answer, a chart and the exact query behind it.</p><ul><li>Understands your tables, glossary and saved questions</li><li>Read-only, validated SQL you can check</li><li>Thumbs up or down feed the review queue</li></ul><a class="fx-link" href="https://app.datatoinsights.ai/login/" target="_blank" rel="noopener">Ask your first question <span aria-hidden="true">→</span></a></div>
+          <figure class="fx-vis fo-card fo-shot" data-n="1" style="--ar:1547/783"><div class="shot-frame"><img class="shot-img is-cur" src="assets/screens/s02.webp" alt="Chat screenshot" width="3094" height="1566" loading="lazy" decoding="async"></div><figcaption>Chat start screen</figcaption></figure>
+        </article>
+        <article class="fx fo-item" id="fx-dashboard" data-fx data-i="2" aria-label="Dashboard">
+          <div class="fo-mcopy"><div class="fx-meta"><span class="fx-num">03</span><span class="fx-tag">Dashboard</span></div><h3>Your key numbers, the moment you log in.</h3><p>KPI tiles and charts refresh from live queries, each with a one-line summary.</p><ul><li>Bar, line, histogram, donut, KPI and table widgets</li><li>Cached results with a refreshed-at time</li><li>Total, peak and median under every chart</li></ul><a class="fx-link" href="#watch">Watch it work <span aria-hidden="true">→</span></a></div>
+          <figure class="fx-vis fo-card fo-shot" data-n="1" style="--ar:1657/722"><div class="shot-frame"><img class="shot-img is-cur" src="assets/screens/s03.webp" alt="Dashboard screenshot" width="3314" height="1444" loading="lazy" decoding="async"></div><figcaption>Dashboard widgets and KPI tiles</figcaption></figure>
+        </article>
+        <article class="fx fo-item" id="fx-reports" data-fx data-i="3" aria-label="Reports">
+          <div class="fo-mcopy"><div class="fx-meta"><span class="fx-num">04</span><span class="fx-tag">Reports</span></div><h3>Share results managers can trust.</h3><p>Build reports from widgets, filter them once and export.</p><ul><li>Global filters re-run every widget</li><li>Export to PDF or image, copy or print</li><li>Private, shared or public link, always labelled</li></ul><a class="fx-link" href="#watch">Browse reports <span aria-hidden="true">→</span></a></div>
+          <figure class="fx-vis fo-card fo-shot" data-n="1" style="--ar:1555/852"><div class="shot-frame"><img class="shot-img is-cur" src="assets/screens/s04.webp" alt="Reports screenshot" width="3110" height="1704" loading="lazy" decoding="async"></div><figcaption>Report library</figcaption></figure>
+        </article>
+        <article class="fx fo-item" id="fx-explorer" data-fx data-i="4" aria-label="Data Explorer">
+          <div class="fo-mcopy"><div class="fx-meta"><span class="fx-num">05</span><span class="fx-tag">Data Explorer</span></div><h3>See and trust your raw data.</h3><p>Browse every table and run read-only SQL without leaving the page.</p><ul><li>Searchable tables with a Raw and Clean toggle</li><li>SQL editor with format, clear and run</li><li>Server-side paging keeps big tables fast</li></ul><a class="fx-link" href="#watch">Try a sample query <span aria-hidden="true">→</span></a></div>
+          <figure class="fx-vis fo-card fo-shot" data-n="1" style="--ar:1666/807"><div class="shot-frame"><img class="shot-img is-cur" src="assets/screens/s05.webp" alt="Data Explorer screenshot" width="3332" height="1614" loading="lazy" decoding="async"></div><figcaption>Tables, SQL editor and results grid</figcaption></figure>
+        </article>
+        <article class="fx fo-item" id="fx-lineage" data-fx data-i="5" aria-label="Stats & Lineage">
+          <div class="fo-mcopy"><div class="fx-meta"><span class="fx-num">06</span><span class="fx-tag">Stats & Lineage</span></div><h3>See where every number comes from.</h3><p>Trace any figure back through the Source, Bronze, Silver and Gold layers.</p><ul><li>Tables, jobs and metrics drawn as one graph</li><li>Direction and depth controls, zoom and minimap</li><li>Large schemas are grouped, so thousands of nodes do not appear at once</li></ul><a class="fx-link" href="#watch">Follow a number <span aria-hidden="true">→</span></a></div>
+          <figure class="fx-vis fo-card fo-shot" data-n="1" style="--ar:1657/842"><div class="shot-frame"><img class="shot-img is-cur" src="assets/screens/s06.webp" alt="Stats & Lineage screenshot" width="3314" height="1684" loading="lazy" decoding="async"></div><figcaption>Lineage graph</figcaption></figure>
+        </article>
+        <article class="fx fo-item" id="fx-insights" data-fx data-i="6" aria-label="Charts & Insights">
+          <div class="fo-mcopy"><div class="fx-meta"><span class="fx-num">07</span><span class="fx-tag">Charts & Insights</span></div><h3>Value on day one, no setup.</h3><p>Metrics and findings appear after the first sync, ranked by impact.</p><ul><li>Row counts, null rates and top values per table</li><li>Findings ranked by priority and impact</li><li>Plain-language wording, each recommendation shown once</li></ul><a class="fx-link" href="#watch">See an insight <span aria-hidden="true">→</span></a></div>
+          <figure class="fx-vis fo-card fo-shot" data-n="1" style="--ar:1658/636"><div class="shot-frame"><img class="shot-img is-cur" src="assets/screens/s07.webp" alt="Charts & Insights screenshot" width="3316" height="1272" loading="lazy" decoding="async"></div><figcaption>Key metrics, charts and insights</figcaption></figure>
+        </article>
+        <article class="fx fo-item" id="fx-quality" data-fx data-i="7" aria-label="Data Quality">
+          <div class="fo-mcopy"><div class="fx-meta"><span class="fx-num">08</span><span class="fx-tag">Data Quality</span></div><h3>Catch bad data before it spreads.</h3><p>Rules scan every table and give each one a clear score.</p><ul><li>Nulls, duplicates, placeholders, invalid dates and key clashes</li><li>PII hits flagged as high severity</li><li>Scores come from a sample, and say so</li></ul><a class="fx-link" href="#platform">See the guardrails <span aria-hidden="true">→</span></a></div>
+          <figure class="fx-vis fo-card fo-shot" data-n="1" style="--ar:1667/777"><div class="shot-frame"><img class="shot-img is-cur" src="assets/screens/s08.webp" alt="Data Quality screenshot" width="3334" height="1554" loading="lazy" decoding="async"></div><figcaption>Per-column checks with status and severity</figcaption></figure>
+        </article>
+        <article class="fx fo-item" id="fx-metadata" data-fx data-i="8" aria-label="Metadata">
+          <div class="fo-mcopy"><div class="fx-meta"><span class="fx-num">09</span><span class="fx-tag">Metadata</span></div><h3>Teach the platform your language.</h3><p>A glossary and catalog make search and AI answers accurate.</p><ul><li>Terms, definitions and synonyms</li><li>A library of validated question-and-SQL pairs</li><li>Catalog search across tables and columns</li></ul><a class="fx-link" href="#watch">See how it helps Chat <span aria-hidden="true">→</span></a></div>
+          <figure class="fx-vis fo-card fo-shot" data-n="5" style="--ar:1655/758"><div class="shot-frame"><img class="shot-img is-cur" src="assets/screens/s09.webp" alt="Metadata screenshot 1 of 5" width="3310" height="1516" loading="lazy" decoding="async"><img class="shot-img" src="assets/screens/s10.webp" alt="Metadata screenshot 2 of 5" width="3282" height="1590" loading="lazy" decoding="async"><img class="shot-img" src="assets/screens/s11.webp" alt="Metadata screenshot 3 of 5" width="3290" height="1522" loading="lazy" decoding="async"><img class="shot-img" src="assets/screens/s12.webp" alt="Metadata screenshot 4 of 5" width="3310" height="1444" loading="lazy" decoding="async"><img class="shot-img" src="assets/screens/s13.webp" alt="Metadata screenshot 5 of 5" width="3276" height="1560" loading="lazy" decoding="async"><span class="shot-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i></span></div><figcaption>Metadata tab</figcaption></figure>
+        </article>
+        <article class="fx fo-item" id="fx-actions" data-fx data-i="9" aria-label="Actions">
+          <div class="fo-mcopy"><div class="fx-meta"><span class="fx-num">10</span><span class="fx-tag">Actions</span></div><h3>Let analyses run themselves.</h3><p>Turn a saved analysis into a schedule and get told when it is ready.</p><ul><li>Pre-built templates with confidence scores</li><li>Frequency, hour and minute, with a cron preview</li><li>Every run recorded in a log</li></ul><a class="fx-link" href="https://www.datatoinsights.ai/start-free-trial" target="_blank" rel="noopener">Plan an automation <span aria-hidden="true">→</span></a></div>
+          <figure class="fx-vis fo-card fo-shot" data-n="1" style="--ar:1632/847"><div class="shot-frame"><img class="shot-img is-cur" src="assets/screens/s14.webp" alt="Actions screenshot" width="3264" height="1694" loading="lazy" decoding="async"></div><figcaption>Action templates and run log</figcaption></figure>
+        </article>
+        <article class="fx fo-item" id="fx-feedback" data-fx data-i="10" aria-label="Feedback Review">
+          <div class="fo-mcopy"><div class="fx-meta"><span class="fx-num">11</span><span class="fx-tag">Feedback Review</span></div><h3>Every correction makes answers better.</h3><p>Flag a wrong answer and review a drafted fix before it goes live.</p><ul><li>The model drafts and scores the corrected SQL</li><li>Only very high-confidence fixes auto-approve</li><li>Approved fixes join the library Chat learns from</li></ul><a class="fx-link" href="https://www.datatoinsights.ai/start-free-trial" target="_blank" rel="noopener">See the review flow <span aria-hidden="true">→</span></a></div>
+          <figure class="fx-vis fo-card fo-shot" data-n="1" style="--ar:1602/566"><div class="shot-frame"><img class="shot-img is-cur" src="assets/screens/s15.webp" alt="Feedback Review screenshot" width="3204" height="1132" loading="lazy" decoding="async"></div><figcaption>Feedback review queue</figcaption></figure>
+        </article>
+          </div>
+        </div>
+      </div>
 
       <section class="testimonials-section">
         <div class="wrap">
           <div class="section-heading">
-            <div><div class="eyebrow eyebrow--light">TRUSTED BY TEAMS IN THE FIELD</div><h2>What people are saying</h2></div>
-            <p class="section-summary">Hear from teams and experts who trust DataToInsights.</p>
+            <div><h2>What people are saying</h2></div>
+            <p class="section-summary">Hear from teams and experts who trust DataToInsights</p>
           </div>
         </div>
         <div class="t-marquee">
           <div class="t-track">
-            <blockquote class="testimonial-card"><div class="quote-mark">“</div><p>DataToInsights transformed how we handle collateral tracking. What used to take days now happens in real-time, giving us visibility we never had before.</p><footer><span class="person-avatar">VO</span><span><strong>VP of Operations</strong><small>Collateral Specialists Inc.</small></span></footer></blockquote>
-            <blockquote class="testimonial-card"><div class="quote-mark">“</div><p>The platform integrated seamlessly with our existing systems. We went from scattered spreadsheets to a unified dashboard in weeks, not months.</p><footer><span class="person-avatar person-avatar--blue">RD</span><span><strong>Roshan Dhakal</strong><small>Director of Enterprise Applications &amp; Business Intelligence, ProCaps Laboratories</small></span></footer></blockquote>
-            <blockquote class="testimonial-card"><div class="quote-mark">“</div><p>As a fast-growing beverage brand, we needed analytics that could scale with us. DataToInsights delivered actionable insights without the complexity.</p><footer><span class="person-avatar person-avatar--green">RH</span><span><strong>Ryan Halleman</strong><small>Founder, ROX Bev</small></span></footer></blockquote>
-            <blockquote class="testimonial-card"><div class="quote-mark">“</div><p>I've worked with dozens of data platforms. DataToInsights stands out for its ability to surface the insights that actually matter to decision-makers.</p><footer><span class="person-avatar person-avatar--violet">JH</span><span><strong>Jonathan Hooten</strong><small>Beverage Strategy &amp; Data Consultant, Paradym Data</small></span></footer></blockquote>
-            <blockquote class="testimonial-card testimonial-card--expert"><div class="quote-mark">“</div><span class="expert-label">EXPERT EVALUATION</span><p>From a research perspective, DataToInsights demonstrates a sophisticated approach to data transformation, bridging the gap between raw data and strategic intelligence.</p><footer><span class="person-avatar person-avatar--gold">AP</span><span><strong>Amod Pokharel</strong><small>Professor, UC Berkeley</small></span></footer></blockquote>
-          </div>
-        </div>
-      </section>
-
-      <section class="logo-strip" aria-label="Integrates with your entire data stack">
-        <p class="logo-strip-label reveal">Integrates with your entire data stack</p>
-        <div class="logo-marquee">
-          <div class="logo-marquee-track">
-            <div class="logo-marquee-group">
-              <img src="assets/integrations/snowflake.png" alt="Snowflake" loading="lazy" width="160" height="60">
-              <img src="assets/integrations/postgresql.png" alt="PostgreSQL" loading="lazy" width="160" height="60">
-              <img src="assets/integrations/mysql.png" alt="MySQL" loading="lazy" width="160" height="60">
-              <img src="assets/integrations/databricks.png" alt="Databricks" loading="lazy" width="160" height="60">
-              <img src="assets/integrations/salesforce.png" alt="Salesforce" loading="lazy" width="160" height="60">
-              <img src="assets/integrations/ms-sql-server.png" alt="MS SQL Server" loading="lazy" width="160" height="60">
-              <img src="assets/integrations/csv.png" alt="CSV" loading="lazy" width="160" height="60">
-              <img src="assets/integrations/excel.png" alt="Excel" loading="lazy" width="160" height="60">
-              <img src="assets/integrations/notion.png" alt="Notion" loading="lazy" width="160" height="60">
-              <img src="assets/integrations/sharepoint.png" alt="SharePoint" loading="lazy" width="160" height="60">
-            </div>
-            <div class="logo-marquee-group" aria-hidden="true">
-              <img src="assets/integrations/snowflake.png" alt="" loading="lazy" width="160" height="60">
-              <img src="assets/integrations/postgresql.png" alt="" loading="lazy" width="160" height="60">
-              <img src="assets/integrations/mysql.png" alt="" loading="lazy" width="160" height="60">
-              <img src="assets/integrations/databricks.png" alt="" loading="lazy" width="160" height="60">
-              <img src="assets/integrations/salesforce.png" alt="" loading="lazy" width="160" height="60">
-              <img src="assets/integrations/ms-sql-server.png" alt="" loading="lazy" width="160" height="60">
-              <img src="assets/integrations/csv.png" alt="" loading="lazy" width="160" height="60">
-              <img src="assets/integrations/excel.png" alt="" loading="lazy" width="160" height="60">
-              <img src="assets/integrations/notion.png" alt="" loading="lazy" width="160" height="60">
-              <img src="assets/integrations/sharepoint.png" alt="" loading="lazy" width="160" height="60">
-            </div>
+            <blockquote class="testimonial-card"><div class="quote-mark">“</div><p>DataToInsights transformed how we handle collateral tracking. What used to take days now happens in real-time, giving us visibility we never had before.</p><footer><span class="person-avatar">VO</span><span class="t-who"><span class="t-name"><strong>VP of Operations</strong></span><a class="t-co" href="https://csina.com" target="_blank" rel="noopener noreferrer"><img src="assets/testimonials/csi.png" alt="Collateral Specialists Inc." loading="lazy"><span>Collateral Specialists Inc.</span></a></span></footer></blockquote>
+            <blockquote class="testimonial-card"><div class="quote-mark">“</div><p>The platform integrated seamlessly with our existing systems. We went from scattered spreadsheets to a unified dashboard in weeks, not months.</p><footer><img class="person-photo" src="assets/testimonials/roshan-dhakal.jpg" alt="Roshan Dhakal" width="52" height="52" loading="lazy"><span class="t-who"><span class="t-name"><strong>Roshan Dhakal</strong><a class="t-li" href="https://www.linkedin.com/in/roshan-dhakal977/" target="_blank" rel="noopener noreferrer" aria-label="Roshan Dhakal on LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></span><small>Director of Enterprise Applications &amp; Business Intelligence</small><a class="t-co" href="https://www.procaps.com" target="_blank" rel="noopener noreferrer"><img src="assets/testimonials/procaps.svg" alt="ProCaps Laboratories" loading="lazy"><span>ProCaps Laboratories</span></a></span></footer></blockquote>
+            <blockquote class="testimonial-card"><div class="quote-mark">“</div><p>As a fast-growing beverage brand, we needed analytics that could scale with us. DataToInsights delivered exactly that, actionable insights without the complexity.</p><footer><img class="person-photo" src="assets/testimonials/ryan-halleman.jpg" alt="Ryan Halleman" width="52" height="52" loading="lazy"><span class="t-who"><span class="t-name"><strong>Ryan Halleman</strong><a class="t-li" href="https://www.linkedin.com/in/ryan-halleman-16790594/" target="_blank" rel="noopener noreferrer" aria-label="Ryan Halleman on LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></span><small>Founder</small><a class="t-co t-co--dark" href="https://roxbev.com" target="_blank" rel="noopener noreferrer"><img src="assets/testimonials/roxbev.png" alt="ROX Bev" loading="lazy"><span>ROX Bev</span></a></span></footer></blockquote>
+            <blockquote class="testimonial-card"><div class="quote-mark">“</div><p>I've worked with dozens of data platforms. DataToInsights stands out for its ability to surface the insights that actually matter to decision-makers.</p><footer><img class="person-photo" src="assets/testimonials/jonathan-hooten.jpg" alt="Jonathan Hooten" width="52" height="52" loading="lazy"><span class="t-who"><span class="t-name"><strong>Jonathan Hooten</strong><a class="t-li" href="https://www.linkedin.com/in/jonathan-hooten-130593/" target="_blank" rel="noopener noreferrer" aria-label="Jonathan Hooten on LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></span><small>Beverage Strategy &amp; Data Consultant</small><a class="t-co t-co--dark" href="https://www.paradymdata.com" target="_blank" rel="noopener noreferrer"><img src="assets/testimonials/paradym.webp" alt="Paradym Data" loading="lazy"><span>Paradym Data</span></a></span></footer></blockquote>
+            <blockquote class="testimonial-card testimonial-card--expert"><div class="quote-mark">“</div><span class="expert-label">EXPERT EVALUATION</span><p>From a research perspective, DataToInsights demonstrates a sophisticated approach to data transformation, bridging the gap between raw data and strategic intelligence.</p><footer><img class="person-photo" src="assets/testimonials/amod-pokharel.jpg" alt="Amod Pokharel" width="52" height="52" loading="lazy"><span class="t-who"><span class="t-name"><strong>Amod Pokharel</strong><a class="t-li" href="https://www.linkedin.com/in/amodpokhrel/" target="_blank" rel="noopener noreferrer" aria-label="Amod Pokharel on LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></span><small>Professor, UC Berkeley</small><a class="t-co" href="https://berkeley.edu" target="_blank" rel="noopener noreferrer"><img src="assets/testimonials/berkeley.svg" alt="UC Berkeley" loading="lazy"><span>UC Berkeley</span></a></span></footer></blockquote>
           </div>
         </div>
       </section>
@@ -224,11 +256,10 @@
       <section class="int-section" id="integrations" aria-label="Data integrations">
         <div class="wrap int-stage">
           <div class="int-copy">
-            <div class="int-eyebrow"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5h7"/><path d="M10 10l4.5 4.5"/><path d="M5 11v7"/><circle cx="6.44" cy="6.44" r="4.44"/><circle cx="5" cy="20" r="2"/><circle cx="16" cy="16" r="2"/><circle cx="20" cy="5" r="2"/></svg><span>Integrations</span></div>
-            <h2>Integrates with your<br>entire data stack</h2>
-            <p>Connect to 100+ data sources, warehouses, and BI tools.</p>
+            <h2>Your stack.<br><span>One brain.</span></h2>
+            <p>100+ sources, warehouses and BI tools. Bring them all.</p>
             <p class="sr-only">Integrations shown: PostgreSQL, Snowflake, Salesforce, Databricks, MySQL, MS SQL Server, Excel, Notion, SharePoint, CSV.</p>
-            <a class="int-cta" href="https://app.datatoinsights.ai/login/">Connect your data</a>
+            <a class="int-cta" href="https://app.datatoinsights.ai/login/">Connect your data <span aria-hidden="true">→</span></a>
           </div>
           <div class="int-ring" aria-hidden="true">
             <svg class="int-ring-line" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="49.8" stroke="currentColor" stroke-width=".2"/></svg>
@@ -295,52 +326,34 @@
         </div>
       </section>
 
-      <section class="section industries-section wrap" id="industries">
-        <div class="section-heading">
-          <div><div class="eyebrow eyebrow--muted">MADE FOR THE WAY YOU WORK</div><h2>Built for the industries that<br><span>drive innovation forward.</span></h2></div>
-          <p class="section-summary">From beverage to manufacturing, adapt data intelligence to the operational realities and decisions that matter in your industry.</p>
-        </div>
-        <div class="industry-grid">
-          <article class="industry-card industry-manufacturing" tabindex="0" aria-label="Manufacturing: hover or focus for details">
-            <figure class="industry-media"><img src="assets/industries/manufacturing.webp" alt="Factory production line" width="900" height="600" loading="lazy"></figure>
-            <div class="industry-copy"><span class="industry-tag">01 — OPERATIONS</span><h3>Manufacturing</h3><p>Connect production and quality metrics across people, processes, and lines.</p></div>
-            <div class="industry-pop">
-              <span class="industry-pop-kicker">Production Excellence</span>
-              <h4>Turn Production &amp; Quality Data</h4>
-              <p>Manufacturing operations depend on data from work orders, quality reports, and equipment logs—often in inconsistent formats across plants and systems. DataToInsights.ai helps operations and quality leaders turn production and quality documentation into structured, citation-backed data for OEE, traceability, and continuous improvement.</p>
-              <a class="industry-spec" href="https://www.datatoinsights.ai/industries/manufacturing">View full specification <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-          <article class="industry-card industry-cpg" tabindex="0" aria-label="CPG: hover or focus for details">
-            <figure class="industry-media"><img src="assets/industries/cpg.webp" alt="Shopper paying at a retail counter" width="900" height="600" loading="lazy"></figure>
-            <div class="industry-copy"><span class="industry-tag">02 — CONSUMER GOODS</span><h3>CPG</h3><p>Turn retail execution and trade-spend data into actionable shelf-level insights.</p></div>
-            <div class="industry-pop">
-              <span class="industry-pop-kicker">Consumer Packaged Goods</span>
-              <h4>Turn Retail &amp; Trade Data</h4>
-              <p>CPG teams depend on data from retailers, syndicated sources, and internal systems—often in inconsistent formats. DataToInsights.ai helps brand and sales teams unify product, distribution, and trade data into structured, citation-backed insights for demand planning, retail execution, and portfolio performance.</p>
-              <a class="industry-spec" href="https://www.datatoinsights.ai/industries/cpg">View full specification <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-          <article class="industry-card industry-inspections" tabindex="0" aria-label="Inspections: hover or focus for details">
-            <figure class="industry-media"><img src="assets/industries/inspections.webp" alt="Inspector working on a site" width="900" height="600" loading="lazy"></figure>
-            <div class="industry-copy"><span class="industry-tag">03 — FIELD TEAMS</span><h3>Inspections</h3><p>Improve field-audit accuracy and validate complex documentation.</p></div>
-            <div class="industry-pop">
-              <span class="industry-pop-kicker">Inspections Analytics</span>
-              <h4>Ensure Accuracy, Reduce Risk, and Validate Assets with Confidence</h4>
-              <p>Effective inspections are critical to verifying the condition, existence, and compliance of physical and financial assets. DataToInsights.ai empowers inspection leaders and risk managers with data-driven intelligence that goes beyond simple checklists.</p>
-              <a class="industry-spec" href="https://www.datatoinsights.ai/industries/inspections">View full specification <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-          <article class="industry-card industry-retail" tabindex="0" aria-label="Retail: hover or focus for details">
-            <figure class="industry-media"><img src="assets/industries/retail.webp" alt="Team reviewing results together" width="900" height="600" loading="lazy"></figure>
-            <div class="industry-copy"><span class="industry-tag">04 — COMMERCE</span><h3>Retail</h3><p>Bring channel, sales, and inventory data together for clearer decisions.</p></div>
-            <div class="industry-pop">
-              <span class="industry-pop-kicker">Retail Team Optimization</span>
-              <h4>Turn Pipeline &amp; Contract Data</h4>
-              <p>Sales and revenue teams depend on data from deals, contracts, and activity—often trapped in emails, PDFs, and multiple tools. DataToInsights.ai helps sales leaders and RevOps unify pipeline, contract, and activity data into structured, citation-backed insights for forecasting, compensation, and team performance.</p>
-              <a class="industry-spec" href="https://www.datatoinsights.ai/industries/retail">View full specification <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
+      <section class="ind-section" id="industries" aria-labelledby="ind-title">
+        <div class="wrap">
+          <div class="ind-head">
+            <h2 id="ind-title">Your industry.<br><span>Your numbers.</span></h2>
+            <p>From the plant floor to the store shelf, insights shaped around how you actually work.</p>
+          </div>
+          <div class="ind-grid">
+          <a class="ind-card" style="--i:0" href="https://www.datatoinsights.ai/industries/manufacturing" aria-label="Manufacturing: Production and quality on one screen.">
+            <img src="assets/industries/manufacturing.webp" alt="Factory production line" width="900" height="600" loading="lazy">
+            <span class="ind-shade" aria-hidden="true"></span>
+            <span class="ind-text"><small>Operations</small><strong>Manufacturing</strong><em>Production and quality on one screen.</em></span>
+          </a>
+          <a class="ind-card" style="--i:1" href="https://www.datatoinsights.ai/industries/cpg" aria-label="CPG: Trade spend in. Shelf wins out.">
+            <img src="assets/industries/cpg.webp" alt="Shopper paying at a retail counter" width="900" height="600" loading="lazy">
+            <span class="ind-shade" aria-hidden="true"></span>
+            <span class="ind-text"><small>Consumer goods</small><strong>CPG</strong><em>Trade spend in. Shelf wins out.</em></span>
+          </a>
+          <a class="ind-card" style="--i:2" href="https://www.datatoinsights.ai/industries/inspections" aria-label="Inspections: Field audits you can stand behind.">
+            <img src="assets/industries/inspections.webp" alt="Inspector working on a site" width="900" height="600" loading="lazy">
+            <span class="ind-shade" aria-hidden="true"></span>
+            <span class="ind-text"><small>Field teams</small><strong>Inspections</strong><em>Field audits you can stand behind.</em></span>
+          </a>
+          <a class="ind-card" style="--i:3" href="https://www.datatoinsights.ai/industries/retail" aria-label="Retail: Channels, sales and stock, finally talking.">
+            <img src="assets/industries/retail.webp" alt="Team reviewing results together" width="900" height="600" loading="lazy">
+            <span class="ind-shade" aria-hidden="true"></span>
+            <span class="ind-text"><small>Commerce</small><strong>Retail</strong><em>Channels, sales and stock, finally talking.</em></span>
+          </a>
+          </div>
         </div>
       </section>
 
@@ -409,21 +422,20 @@
       <section class="closing-cta wrap">
         <div class="cta-orbit cta-orbit--one"></div><div class="cta-orbit cta-orbit--two"></div>
         <div class="cta-content">
-          <div class="eyebrow eyebrow--light">YOUR DATA HAS MORE TO SAY</div>
-          <h2>Stop writing SQL.<br><span>Start getting answers.</span></h2>
-          <p>Join 5,000+ data teams using DataToInsights to democratize data access and speed up decision-making.</p>
+          <h2>Stop digging.<br><span>Start deciding.</span></h2>
+          <p>Turn your questions into decisions, without waiting on a data team.</p>
           <div class="hero-actions">
-            <a class="button button--white" href="https://www.datatoinsights.ai/start-free-trial">Start your free trial <span aria-hidden="true">↗</span></a>
-            <a class="button button--outline button--outline-light" href="https://www.datatoinsights.ai/start-free-trial">Talk to our team</a>
+            <a class="button button--white" href="https://www.datatoinsights.ai/start-free-trial">Start free <span aria-hidden="true">↗</span></a>
+            <a class="button button--outline button--outline-light" href="https://www.datatoinsights.ai/start-free-trial">Talk to us</a>
           </div>
-          <small>Trusted, explainable intelligence—built around your business.</small>
+          <small>Trusted. Explainable. Built around you.</small>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="wrap footer-main">
-        <div class="footer-brand"><a class="brand" href="#top" aria-label="DataToInsights home"><img class="brand-logo brand-logo--mono footer-logo-light" src="assets/logo-mono-white.svg" alt="DataToInsights"><img class="brand-logo footer-logo-dark" src="assets/logo-white.svg" alt=""></a><p>Turn your data into trusted<br>business intelligence.</p></div>
+        <div class="footer-brand"><a class="brand" href="#top" aria-label="DataToInsights home"><img class="brand-logo brand-logo--mono footer-logo-light" src="assets/logo-original.svg" alt="DataToInsights"><img class="brand-logo footer-logo-dark" src="assets/logo-white.svg" alt=""></a><p>Turn your data into trusted<br>business intelligence.</p></div>
         <div class="footer-col"><strong>Platform</strong><a href="#platform">Overview</a><a href="#integrations">Integrations</a><a href="https://www.datatoinsights.ai/security">Security</a><a href="https://www.datatoinsights.ai/docs">Documentation</a></div>
         <div class="footer-col"><strong>Explore</strong><a href="#industries">Industries</a><a href="#resources">Resources</a><a href="https://www.datatoinsights.ai/blog">Blog</a><a href="https://www.datatoinsights.ai/start-free-trial">Contact</a></div>
         <div class="footer-col footer-signup"><strong>Make insight your advantage.</strong><p>Get started with DataToInsights.</p><a class="nav-cta footer-cta" href="https://www.datatoinsights.ai/start-free-trial"><span>Get started</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
